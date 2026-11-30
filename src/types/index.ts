@@ -219,4 +219,11 @@ export interface JournalArticle {
   readTime: string;
   image: ProductImage;
   tags: string[];
+  /** On-page H1 when it differs from the card title. */
+  heading?: string;
+  /** SEO title/description used verbatim in page metadata. */
+  metaTitle?: string;
+  metaDescription?: string;
+  /** Serve the image as-is (pre-resized local file) instead of via /_next/image. */
+  unoptimizedImage?: boolean;
 }

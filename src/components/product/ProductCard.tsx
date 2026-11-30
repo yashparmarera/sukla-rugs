@@ -11,10 +11,7 @@ import { useCurrency } from '@/components/providers/CurrencyProvider';
 import { useWishlist } from '@/components/providers/WishlistProvider';
 import { getDisplayTitle } from '@/lib/product-display';
 
-// The generic 'Premium Rugs' collection badge is not shown (title or handle, trimmed, case-insensitive).
-const isPremiumBadge = (c: { title?: string; handle?: string }) =>
-  ['premium rugs', 'premium-rugs'].includes((c.title ?? '').trim().toLowerCase()) ||
-  (c.handle ?? '').trim().toLowerCase() === 'premium-rugs';
+
 
 interface ProductCardProps {
   product: Product;
@@ -25,8 +22,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, priority = fa
   const { isSaved, toggle } = useWishlist();
   const isWishlisted = isSaved(product.id);
   const secondaryImage = product.images[1] || product.featuredImage;
-  const showCollectionBadge = Boolean(product.collection.title) && !isPremiumBadge(product.collection);
-  const showBadges = showCollectionBadge || Boolean(product.metafields.one_of_a_kind);
 
   const toggleWishlist = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -80,24 +75,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, priority = fa
           className="object-cover md:object-contain p-0 md:p-2 opacity-0 max-md:hidden group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-in-out"
         />
 
-        {/* Badges */}
-        {showBadges && (
-          <div className="absolute top-2 left-2 flex flex-col items-start gap-1 z-10 max-w-[calc(100%-3.5rem)] md:max-w-none pointer-events-none">
-            {showCollectionBadge && (
-              <span
-                className="text-[8px] md:text-[9px] uppercase tracking-[0.12em] md:tracking-[0.2em] font-sans px-2 md:px-2.5 py-0.5 md:py-1 rounded-full md:rounded-none max-w-full truncate text-white shadow-xs font-semibold"
-                style={{ backgroundColor: product.collection.accentColor || '#BC8A5A' }}
-              >
-                {product.collection.title}
-              </span>
-            )}
-            {product.metafields.one_of_a_kind && (
-              <span className="text-[8px] md:text-[9px] uppercase tracking-[0.12em] md:tracking-[0.2em] font-sans px-2 md:px-2.5 py-0.5 md:py-1 rounded-full md:rounded-none max-w-full truncate bg-[var(--sukla-charcoal)] text-[var(--sukla-ivory)]">
-                One of a Kind
-              </span>
-            )}
-          </div>
-        )}
       </Link>
 
       {/* Mobile wishlist: round white button over the image; 44px touch area, 32px visual circle. */}

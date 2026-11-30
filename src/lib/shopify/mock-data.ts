@@ -514,57 +514,98 @@ export const MOCK_PRODUCTS: Product[] = [
   }
 ];
 
+// Article content: paragraphs separated by a blank line; a line starting with "## " is a subheading.
 export const MOCK_JOURNAL_ARTICLES: JournalArticle[] = [
   {
-    id: 'j-1',
-    slug: 'the-living-craft-of-bhadohi',
-    title: 'The Living Craft of Bhadohi: Uttar Pradeshâ€™s Rug Capital',
-    excerpt: 'Deep inside the carpet belt of northern India, generations of master weavers preserve a heritage of knotting that has adorned global spaces for centuries.',
-    content: `Bhadohi, a historic district nestled in Uttar Pradesh near the sacred banks of the Ganges, has long earned its legacy as India's "Carpet City." Here, rug weaving is not merely an industry; it is a shared cultural rhythm passed down through family lineages...`,
+    id: 'j-6',
+    slug: 'hands-of-heritage-weavers-behind-sukla-rugs',
+    title: 'Hands of Heritage: Weavers Behind Sukla Rugs',
+    heading: 'Hands of Heritage: Weavers Behind Sukla Rugs',
+    metaTitle: 'Hands of Heritage: Weavers Behind Sukla Rugs',
+    metaDescription: 'Meet the experienced master weavers behind Sukla Rugs. Discover how decades of heritage hand-weaving meet modern style to bring warm, handmade rugs into your living room.',
+    excerpt: 'Meet the experienced master weavers behind Sukla Rugs. Discover how decades of heritage hand-weaving meet modern style to bring warm, handmade rugs into your living room.',
+    content: `Look closely at the lines on their faces and the calm strength in their eyes. Every wear they have lived tells a story of patience, dedication, and quiet pride. For these master weavers, weaving is not just a job—it is a lifelong bond passed down like a precious family blessing.
+
+Sitting together in their everyday warmth, wearing Sukla Rugs shirts that reflect their shared identity, these artisans have stood with us for years. Their age speaks of decades spent learning the rhythm of every knot and thread. Experience cannot be rushed, and you can feel those years of skill in every single rug they create.
+
+## Connecting Heritage Weaving with Modern Living
+
+Today, the world moves fast, and home styles keep changing. Yet true beauty never loses its soul. Our weavers take age-old Indian heritage weaving techniques and blend them smoothly with modern designs, colors, and textures that fit today's homes.`,
     category: 'Heritage',
-    author: 'Editorial Team',
-    publishedAt: '2026-02-20',
-    readTime: '6 min read',
+    author: 'Sukla Rugs',
+    publishedAt: '2026-11-27',
+    readTime: '2 min read',
     image: {
-      id: 'j-img-1',
-      url: 'https://images.unsplash.com/photo-1579656381226-5fc0f0100c3b?auto=format&fit=crop&w=1200&q=85',
-      altText: 'Bhadohi hand knotting loom'
+      id: 'j-img-6',
+      url: '/images/blog/blog1-w1200.webp',
+      altText: 'Four older master weavers in Sukla Rugs shirts sitting together on a bench beside a brick wall',
+      width: 1200,
+      height: 512
     },
-    tags: ['Bhadohi', 'Craftsmanship', 'Heritage', 'Hand-Knotted']
+    unoptimizedImage: true,
+    tags: ['Artisans', 'Heritage', 'Craftsmanship']
   },
   {
-    id: 'j-2',
-    slug: 'wool-vs-jute-vs-silk-guide',
-    title: 'Understanding Materiality: Wool, Jute & Silk in Luxury Interiors',
-    excerpt: 'Selecting the right fiber is the single most important decision when specifying a rug. We analyze pile resilience, light response, and tactile warmth.',
-    content: `When selecting a handcrafted rug, understanding materiality dictates both longevity and ambiance. Wool provides unmatched elasticity and stain resistance; Jute delivers raw organic grounding; Silk introduces luminous highlights...`,
-    category: 'Materials',
-    author: 'Design Studio',
-    publishedAt: '2026-02-12',
-    readTime: '8 min read',
-    image: {
-      id: 'j-img-2',
-      url: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85',
-      altText: 'Natural textile fibers'
-    },
-    tags: ['Materials', 'Wool', 'Jute', 'Interior Design']
-  },
-  {
-    id: 'j-3',
-    slug: 'the-7-stages-of-hand-knotting',
-    title: 'From Raw Yarn to Heirloom: The 7 Stages of Master Hand-Knotting',
-    excerpt: 'Trace the 14-week journey of an Oushak rug from yarn sorting and vegetable dyeing to the final shear and sun washing.',
-    content: `A single hand-knotted rug contains upwards of one million individual knots. Step inside the 7 meticulously executed stages of production...`,
+    id: 'j-5',
+    slug: 'empowering-women-artisans-of-bhadohi',
+    title: 'Empowering Women Artisans of Bhadohi | Sukla Rugs',
+    heading: 'Empowering Every Thread: The Women Artisans of Bhadohi',
+    metaTitle: 'Empowering Women Artisans of Bhadohi | Sukla Rugs',
+    metaDescription: "Meet the women weavers of Bhadohi, India's Carpet City. Working from home, they earn independent incomes while hand-spinning heritage into Sukla Rugs.",
+    excerpt: "Meet the women weavers of Bhadohi, India's Carpet City. Working from home, they earn independent incomes while hand-spinning heritage into Sukla Rugs.",
+    // TODO: the supplied copy is cut off mid-sentence ("pouring genuine care into"). Do not invent the ending; replace once the owner supplies it.
+    content: `Behind the intricate patterns and rich textures of every Sukla Rug, there is a quiet, powerful force sitting in the courtyards of Bhadohi—the Carpet City of India.
+
+Meet the women who bring our rugs to life. Working straight from the comfort of their homes, with yarn spinning through their hands, they do not just prep and weave threads—they weave independence, self-reliance, and dignity into their everyday lives.
+
+## Not Just Employees, But Our Family
+
+At Sukla Rugs, we don't look at these women as mere workers or employees. They are family.
+
+They balance their homes, their children, and their community with their craft. There are no punch-in clocks or rigid routines here; instead, there is a natural rhythm of dedication. Working right outside their doorsteps, they take ownership of their craft, pouring genuine care into`,
     category: 'Craft',
-    author: 'Master Weaver Collective',
-    publishedAt: '2026-01-28',
-    readTime: '7 min read',
+    author: 'Sukla Rugs',
+    publishedAt: '2026-11-27',
+    readTime: '2 min read',
     image: {
-      id: 'j-img-3',
-      url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
-      altText: 'Yarn dyeing and preparation'
+      id: 'j-img-5',
+      url: '/images/blog/blog2-w1200.webp',
+      altText: 'A woman artisan in a colorful sari spinning yarn outdoors in front of a brick wall in Bhadohi',
+      width: 1200,
+      height: 512
     },
-    tags: ['Craft', 'Process', 'Dyeing', 'Knotting']
+    unoptimizedImage: true,
+    tags: ['Artisans', 'Community', 'Bhadohi']
+  },
+  {
+    id: 'j-4',
+    slug: 'the-smiles-you-support-sukla-rugs-community-impact',
+    title: 'The Smiles You Support | Sukla Rugs Community Impact',
+    heading: 'The Smiles You Support: Every Rug Builds a Brighter Future',
+    metaTitle: 'The Smiles You Support | Sukla Rugs Community Impact',
+    metaDescription: "Every rug you buy from Sukla Rugs supports children's education, sports, nutrition, and future—and honors the artisan families who craft with us.",
+    excerpt: "Every rug you buy from Sukla Rugs supports children's education, sports, nutrition, and future—and honors the artisan families who craft with us.",
+    // NOTE: supplied copy ends after "help children grow strong."; owner may supply a continuation.
+    content: `Look at those bright, wide, carefree smiles. A child's laughter is one of the purest things in the world—full of hope, energy, and dreams waiting to bloom. Behind every joyful face here is a family working with heart, and a brand that believes success means lifting people up together.
+
+Their parents work alongside Sukla Rugs not like distant employees, but like true family. We share milestones, everyday struggles, and pride in our craft. When you bring a Sukla Rug into your home, that bond stretches even further—reaching the children who grow up watching their parents' dedication.
+
+## How Every Rug Makes Their Smile Brighter
+
+Every single carpet you purchase helps make these smiles shine even brighter. From every sale, Sukla Rugs sets aside a portion to support the things that help children grow strong.`,
+    category: 'Heritage',
+    author: 'Sukla Rugs',
+    publishedAt: '2026-11-27',
+    readTime: '2 min read',
+    image: {
+      id: 'j-img-4',
+      url: '/images/blog/blog3-w1200.webp',
+      altText: 'A group of smiling children laughing together on a sunlit beach',
+      width: 1200,
+      height: 512
+    },
+    unoptimizedImage: true,
+    tags: ['Community', 'Artisans', 'Heritage']
   }
 ];
 

@@ -219,3 +219,12 @@ px tsc --noEmit and eslint pass; Playwright at 1440px and 390px confirmed the pa
 - Shopify-hosted images (cards, carousel, PDP thumbs, cart, collections, FindYourRug) now use shopifyCdnLoader / ShopifyImage (src/components/ui/ShopifyImage.tsx) so they skip /_next/image. Hero, FindYourRug tiles, ShopByRoom use new static *-w1900/w1200/w1000.webp copies with unoptimized; logo marks unoptimized.
 - Validation: tsc 0, next build 0, Playwright 1280/390 no broken imgs, all image responses 200. Pre-existing lint errors untouched. Report: .agents/tasks/shop-card-images-402/report.md.
 - Next: review, commit, push, redeploy, then check production /shop and Vercel image usage. BTS/review/customise still use the optimizer.
+
+## 3 journal articles added (Next.js only)
+- Added Hands of Heritage, Women Artisans of Bhadohi, Smiles You Support to MOCK_JOURNAL_ARTICLES (src/lib/shopify/mock-data.ts); journal pages/types updated; images public/images/blog/*-w1200.webp served unoptimized. tsc, eslint, next build and Playwright (1280/390) pass. Not committed.
+- Open: articles 2 and 3 supplied text is truncated (owner to supply). Not in Shopify; shopify-theme untouched. Details: .agents/tasks/blog-3-articles/report.md
+
+## Journal redesign (Next.js, src/ only)
+- Redesigned /journal, article pages and home JournalPreview. New: src/lib/journal.ts, src/components/journal/JournalCard.tsx. Edited: src/app/journal/page.tsx, src/app/journal/[slug]/page.tsx, src/components/journal/JournalPreview.tsx. Article text/meta unchanged.
+- Validation: tsc, eslint, next build pass; Playwright 200/one H1/no overflow/no broken journal images/no /_next/image calls. Details in .agents/tasks/blog-redesign/report.md.
+- Known unrelated: home /constructioncover/*.webp 404s. Nothing committed.
