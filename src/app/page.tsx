@@ -14,7 +14,8 @@ import { BhadohiStorySection } from '@/components/craft/BhadohiStorySection';
 import { DesignConsultationBanner } from '@/components/services/DesignConsultationBanner';
 import { ReviewsSection } from '@/components/editorial/ReviewsSection';
 import { JournalPreview } from '@/components/journal/JournalPreview';
-import { getProducts } from '@/lib/shopify/client';
+import { getProducts, getRoutedCollectionProducts } from '@/lib/shopify/client';
+import { SHOP_ALL_COLLECTION } from '@/lib/collection-routing';
 import { getSelectedCountry } from '@/lib/localization.server';
 import { Button } from '@/components/ui/Button';
 
@@ -32,7 +33,11 @@ export const metadata = {
 export default async function HomePage() {
   const country = await getSelectedCountry();
   const [signatureProducts, findYourRugGroups] = await Promise.all([
-    getProducts({ limit: 8, country }),
+    SHOP_ALL_COLLECTION
+      ? getRoutedCollectionProducts(SHOP_ALL_COLLECTION, { country }).then(r =>
+          r.status === 'ok' ? r.products.slice(0, 8) : []
+        )
+      : getProducts({ limit: 8, country }),
     getFindYourRugGroups(country)
   ]);
 
