@@ -6,11 +6,12 @@ import { FilterBar } from '@/components/filters/FilterBar';
 import { SortControl } from '@/components/filters/SortControl';
 import { ProductCard } from '@/components/product/ProductCard';
 import { ActiveFilterChips } from '@/components/filters/ActiveFilterChips';
-import { getProducts, getCollectionByHandle } from '@/lib/shopify/client';
+import { getProducts, getRoutedCollectionProducts, filterAndSortProducts, getCollectionByHandle } from '@/lib/shopify/client';
 import { getSelectedCountry } from '@/lib/localization.server';
 import { KnotGlyph } from '@/components/ui/KnotGlyph';
 import { applyShopFilters, describeFilter, parseColorFilter, parseShopFilters, productMatchesFilter } from '@/lib/shop-filters';
 import { isMenuCollection, SHOP_ROOT_HREF } from '@/lib/shop-menu';
+import { resolveShopProductSource } from '@/lib/collection-routing';
 
 interface ShopPageProps {
   searchParams: Promise<{
@@ -43,29 +44,86 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
   const filters = parseShopFilters(params);
   const menuCollection = filters.collection && isMenuCollection(filters.collection) ? filters.collection : undefined;
 
-  // material / construction / room / style are matched below by the documented
-  // helper in shop-filters.ts, so they are not passed to getProducts.
-  let products = await getProducts({
-    country,
-    limit: FETCH_LIMIT,
-    collection: params.collection,
-    color: params.color,
-    sortBy: params.sortBy,
-    strictCollection: menuCollection ? true : undefined
+  // Collection routing (favourites-first ordering). resolveShopProductSource
+  // returns null while COLLECTION_ROUTING_ENABLED is false, so the default
+  // path below is byte-for-byte today's behaviour. Only 'construction' and
+  // 'shop-all' sources take the routed branch; 'named' and 'all-products'
+  // use the default path (named collections always keep precedence —
+  // Runners + Hand-knotted filters within Runners, never a broader source).
+  const source = resolveShopProductSource({
+    collection: filters.collection,
+    construction: filters.construction
   });
 
-  // Menu "Area Rugs" handles: use the real Shopify collection when it exists.
-  // Only when the collection does not exist do we fall back to keyword matching
-  // over real products (never mock data, never invented tags).
-  if (menuCollection && products.length === 0) {
-    const realCollection = await getCollectionByHandle(menuCollection, { country });
-    if (!realCollection) {
-      const allProducts = await getProducts({ country, limit: FETCH_LIMIT, color: params.color, sortBy: params.sortBy });
-      products = allProducts.filter((product) => productMatchesFilter(product, 'collection', menuCollection));
-    }
-  }
+  // Distinguishes a mapped collection that is missing in Shopify (a
+  // configuration error, surfaced with an admin-only banner) from a valid
+  // collection whose local filters match zero products (a normal empty
+  // state, no banner, no fallback to unrelated products).
+  let configurationError = false;
 
-  products = applyShopFilters(products, filters);
+  let products: Awaited<ReturnType<typeof getProducts>>;
+
+  if (source && (source.kind === 'construction' || source.kind === 'shop-all')) {
+    const routed = await getRoutedCollectionProducts(source.handle, { country });
+
+    if (routed.status === 'fetch-error') {
+      // A failed fetch must never present a partial catalogue as complete.
+      throw new Error(
+        `Failed to load collection '${source.handle}' from the Shopify Storefront API.`
+      );
+    }
+
+    if (routed.status === 'missing-collection') {
+      configurationError = true;
+      products = [];
+    } else {
+      // Color filtering and explicit customer sorting (price/newest) run on the
+      // SAME collection membership; only the ordering changes. 'featured'
+      // (or absent) leaves the collection's manual favourites-first order.
+      let routedProducts = filterAndSortProducts(routed.products, {
+        color: params.color,
+        sortBy: params.sortBy
+      });
+
+      // A construction source already expresses the construction filter, so
+      // it is omitted here; every other filter narrows locally. Shop-all
+      // keeps the full filter set (construction would not be set here, but
+      // material-only stays on the all-rugs order with material narrowing).
+      routedProducts = applyShopFilters(
+        routedProducts,
+        source.kind === 'construction' ? { ...filters, construction: undefined } : filters
+      );
+
+      products = routedProducts;
+    }
+  } else {
+    // material / construction / room / style are matched below by the documented
+    // helper in shop-filters.ts, so they are not passed to getProducts.
+    // complete: true paginates past 250 until hasNextPage is false, so local
+    // filtering runs over the entire source list.
+    let fetched = await getProducts({
+      country,
+      limit: FETCH_LIMIT,
+      complete: true,
+      collection: params.collection,
+      color: params.color,
+      sortBy: params.sortBy,
+      strictCollection: menuCollection ? true : undefined
+    });
+
+    // Menu "Area Rugs" handles: use the real Shopify collection when it exists.
+    // Only when the collection does not exist do we fall back to keyword matching
+    // over real products (never mock data, never invented tags).
+    if (menuCollection && fetched.length === 0) {
+      const realCollection = await getCollectionByHandle(menuCollection, { country });
+      if (!realCollection) {
+        const allProducts = await getProducts({ country, limit: FETCH_LIMIT, complete: true, color: params.color, sortBy: params.sortBy });
+        fetched = allProducts.filter((product) => productMatchesFilter(product, 'collection', menuCollection));
+      }
+    }
+
+    products = applyShopFilters(fetched, filters);
+  }
 
   // Reveal PAGE_SIZE products at a time; ?show=N keeps the count in the URL.
   const requested = Number.parseInt(params.show ?? '', 10);
@@ -113,6 +171,18 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
               <SortControl totalCount={products.length} />
 
               <ActiveFilterChips filters={filters} color={colorFilter} searchParams={params} />
+
+              {/* Admin-facing banner for a mapped collection that is missing in
+                  Shopify — a configuration error, not a normal "no matches"
+                  empty state. Development only: it must not be reachable by
+                  production visitors through any URL parameter. */}
+              {configurationError && process.env.NODE_ENV === 'development' && (
+                <div className="mb-6 border border-[var(--sukla-terracotta-text)] bg-[var(--sukla-cream)] px-4 py-3 font-sans text-sm text-[var(--sukla-charcoal)]">
+                  <strong>Configuration error:</strong> the mapped Shopify collection was not found. Check{' '}
+                  <code>CONSTRUCTION_COLLECTION_MAP</code> in{' '}
+                  <code>src/lib/collection-routing.ts</code>.
+                </div>
+              )}
 
               {/* Product Grid or Empty State */}
               {products.length === 0 && activeLabels.length > 0 ? (

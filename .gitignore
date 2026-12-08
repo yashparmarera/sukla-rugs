@@ -44,5 +44,13 @@ next-env.d.ts
 /.recovery-*/
 /.kilo/
 
+# Local dev-server logs and captured HTML (not part of the diff)
+dev*.log
+dev*.err
+www.*.html
+
+# Local git worktrees used by agents
+/.worktrees/
+
 # Local workflow task artifacts
 .agents/

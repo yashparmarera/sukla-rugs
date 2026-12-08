@@ -24,6 +24,26 @@ export const shopifyClient = typeof window === 'undefined'
    GRAPHQL FETCH WRAPPER WITH ERROR HANDLING
    ========================================== */
 
+/*
+ * CACHING FINDING (verified against node_modules/next/dist/docs/01-app/02-guides/
+ * caching-without-cache-components.md, Next 16.3.6):
+ *
+ *   "By default, fetch requests are not cached. You can cache individual
+ *   requests by setting the cache option to 'force-cache'."
+ *
+ * `createStorefrontApiClient` is constructed with the default (global) fetch
+ * and no cache options, so every Storefront API request made through it is
+ * uncached at request time. The /shop page is `dynamic = 'force-dynamic'`,
+ * which forces request-time rendering (equivalent to no-store on every
+ * fetch). Therefore Shopify admin ordering changes are visible on the next
+ * page load — there is no revalidation window to work around.
+ *
+ * The `cache` and `tags` parameters accepted below are dead code: they are
+ * never forwarded to `shopifyClient.request`. They must STAY unwired —
+ * wiring them up would opt responses into caching and break the freshness
+ * guarantee above. No cache configuration is changed by the collection
+ * routing work.
+ */
 export async function shopifyFetch<T>({
   query,
   variables = {},
@@ -54,6 +74,179 @@ export async function shopifyFetch<T>({
     console.error('[Shopify Storefront Fetch Exception]', error);
     return null;
   }
+}
+
+/**
+ * Strict variant of shopifyFetch: identical request behaviour, but any
+ * transport failure or GraphQL error set RE-THROWS after logging instead of
+ * returning null. Used by the paginated product fetches, where returning
+ * null is indistinguishable from "no products" and a partial catalogue must
+ * never be presented as complete.
+ *
+ * FAILURE-MODE DECISION (recorded, intended): a thrown transport failure
+ * propagates out of getProducts to the page. Neither /shop nor
+ * products/[handle] has an error.tsx boundary, so the shopper sees Next's
+ * default 500 error page. This is the approved design's "loud failure": the
+ * previous behaviour (silently rendering MOCK_PRODUCTS during an outage) was
+ * rejected. If a friendlier failure page is wanted later, add an error.tsx
+ * boundary under src/app/shop/ — that is a UX decision for the store owner,
+ * not part of this change.
+ */
+async function shopifyFetchOrThrow<T>({
+  query,
+  variables = {}
+}: {
+  query: string;
+  variables?: Record<string, unknown>;
+}): Promise<T> {
+  if (typeof window !== 'undefined' || !shopifyClient) {
+    throw new Error('Shopify Storefront client is unavailable on the client side.');
+  }
+
+  const response = await shopifyClient.request(query, {
+    variables
+  });
+
+  if (response.errors) {
+    console.error('[Shopify Storefront API Errors]', response.errors);
+    throw new Error('Shopify Storefront API returned errors.');
+  }
+
+  return response.data as T;
+}
+
+/* ==========================================
+   PAGINATED PRODUCT FETCHES
+   ========================================== */
+
+/** Most products the Storefront API returns per page. */
+const MAX_PRODUCTS_PER_PAGE = 250;
+/** Defensive cap on cursor pages so a broken cursor cannot loop forever. */
+const MAX_PRODUCT_PAGES = 50;
+
+interface ProductConnection {
+  edges?: Array<{ node: any }>;
+  pageInfo?: { hasNextPage: boolean; endCursor?: string | null };
+}
+
+/**
+ * Shared cursor loop for the two product connections. Walks pages with
+ * `after: endCursor` while `pageInfo.hasNextPage` is true, accumulating
+ * `edges` in strict arrival order (order preservation is the whole point —
+ * never sort, never de-duplicate). Throws on any fetch failure so a partial
+ * catalogue is never silently returned.
+ *
+ * `limit` is the cap the caller asked for (also the page size). When
+ * `complete` is true (opt-in, used by /shop, whose local filtering is only
+ * correct over the complete source list) the loop keeps paginating past
+ * `limit` until `hasNextPage` is false. Callers that did NOT opt into
+ * completeness get exactly one page, sized by their `limit` (default 25) —
+ * today's capped behaviour for the home page, PDP suggestions, find-your-rug
+ * groups, style tiles and the collections pages. A no-limit caller therefore
+ * never pages the whole catalogue.
+ */
+async function paginateProductConnection(
+  fetchPage: (cursor: string | null) => Promise<ProductConnection | null>,
+  { complete = false }: { complete?: boolean }
+): Promise<any[]> {
+  const nodes: any[] = [];
+  let cursor: string | null = null;
+
+  for (let page = 0; page < MAX_PRODUCT_PAGES; page++) {
+    const connection = await fetchPage(cursor);
+    for (const edge of connection?.edges ?? []) nodes.push(edge.node);
+
+    if (!connection?.pageInfo?.hasNextPage) return nodes;
+
+    // Single page for non-complete callers, capped at their limit (the page
+    // size above). Only `complete: true` follows the cursor further.
+    if (!complete) return nodes;
+
+    const next = connection.pageInfo.endCursor ?? null;
+    if (!next) {
+      throw new Error('Shopify pagination reported hasNextPage without an endCursor.');
+    }
+    cursor = next;
+  }
+
+  throw new Error(
+    `Shopify product pagination exceeded ${MAX_PRODUCT_PAGES} pages; aborting rather than presenting a partial catalogue.`
+  );
+}
+
+/**
+ * Fetch the store's products (optionally filtered by a `query` string),
+ * paginating until the result is complete. See paginateProductConnection
+ * for the complete/limit contract.
+ */
+async function fetchAllProducts(variables: {
+  query?: string;
+  country: string;
+  language: string;
+  complete?: boolean;
+  limit?: number;
+}): Promise<Product[]> {
+  // Page size = the caller's limit, defaulting to 25 — a non-complete
+  // caller gets exactly one page of this size (today's capped behaviour).
+  const pageSize = Math.min(variables.limit || 25, MAX_PRODUCTS_PER_PAGE);
+  const nodes = await paginateProductConnection(
+    async (cursor) => {
+      const data = await shopifyFetchOrThrow<{ products?: ProductConnection }>({
+        query: getProductsQuery,
+        variables: {
+          first: pageSize,
+          after: cursor,
+          query: variables.query,
+          country: variables.country,
+          language: variables.language
+        }
+      });
+      return data?.products ?? null;
+    },
+    { complete: variables.complete }
+  );
+  return nodes.map(reshapeProduct);
+}
+
+/**
+ * Fetch a collection's products, paginating until the result is complete.
+ * Always requests the collection's admin-configured order explicitly:
+ * sortKey COLLECTION_DEFAULT, reverse false (the Storefront API already
+ * defaults to this; stating it locks the manual favourites-first order in).
+ * Returns `{ collection: null, products: [] }` when the handle does not
+ * resolve to a collection — the caller decides whether that is a
+ * configuration error (collection routing) or a fall-through (getProducts).
+ */
+async function fetchCollectionProducts(
+  handle: string,
+  variables: { country: string; language: string; complete?: boolean; limit?: number }
+): Promise<{ collection: any; products: Product[] }> {
+  // Page size = the caller's limit, defaulting to 25 — a non-complete
+  // caller gets exactly one page of this size (today's capped behaviour).
+  const pageSize = Math.min(variables.limit || 25, MAX_PRODUCTS_PER_PAGE);
+  let collectionNode: any = null;
+
+  const nodes = await paginateProductConnection(
+    async (cursor) => {
+      const data = await shopifyFetchOrThrow<{ collection?: { products?: ProductConnection } | null }>({
+        query: getCollectionProductsQuery,
+        variables: {
+          handle,
+          first: pageSize,
+          after: cursor,
+          sortKey: 'COLLECTION_DEFAULT',
+          reverse: false,
+          country: variables.country,
+          language: variables.language
+        }
+      });
+      collectionNode = data?.collection ?? null;
+      return data?.collection?.products ?? null;
+    },
+    { complete: variables.complete }
+  );
+
+  return { collection: collectionNode, products: nodes.map(reshapeProduct) };
 }
 
 /* ==========================================
@@ -262,45 +455,51 @@ export async function getProducts(options?: {
    * /shop mega menu so it never presents unrelated products as a match.
    */
   strictCollection?: boolean;
+  /**
+   * Opt-in completeness: paginate past `limit` until the Storefront API
+   * reports hasNextPage: false, so local filtering runs over the entire
+   * source list. Required by /shop, whose filter results are only complete
+   * over the full catalogue. A fetch failure throws — a partial catalogue is
+   * never returned silently.
+   */
+  complete?: boolean;
 }): Promise<Product[]> {
+  const country = options?.country || 'US';
+  const language = options?.language || 'EN';
+
   // If query is for a specific collection handle
   if (options?.collection && options.collection !== 'all') {
-    const res = await shopifyFetch<any>({
-      query: getCollectionProductsQuery,
-      variables: {
-        handle: options.collection,
-        first: options.limit || 25,
-        country: options.country || 'US',
-        language: options.language || 'EN'
-      }
+    const { collection, products: collectionProducts } = await fetchCollectionProducts(options.collection, {
+      country,
+      language,
+      complete: options.complete,
+      limit: options.limit
     });
 
-    if (res?.collection?.products?.edges?.length) {
-      const products = res.collection.products.edges.map((e: any) => reshapeProduct(e.node));
-      return filterAndSortProducts(products, options);
+    if (collection && collectionProducts.length) {
+      const capped = !options.complete && options.limit ? collectionProducts.slice(0, options.limit) : collectionProducts;
+      return filterAndSortProducts(capped, options);
     }
 
     if (options.strictCollection) {
       return [];
     }
+    // Missing or empty collection without strictCollection: fall through to
+    // the general query, exactly as before.
   }
 
   // General products query
-  let shopifyQueryString: string | undefined = options?.query;
-
-  const res = await shopifyFetch<any>({
-    query: getProductsQuery,
-    variables: {
-      first: options?.limit || 25,
-      query: shopifyQueryString,
-      country: options?.country || 'US',
-      language: options?.language || 'EN'
-    }
+  const allProducts = await fetchAllProducts({
+    query: options?.query,
+    country,
+    language,
+    complete: options?.complete,
+    limit: options?.limit
   });
 
-  if (res?.products?.edges?.length) {
-    const products = res.products.edges.map((e: any) => reshapeProduct(e.node));
-    return filterAndSortProducts(products, options);
+  if (allProducts.length) {
+    const capped = !options?.complete && options?.limit ? allProducts.slice(0, options.limit) : allProducts;
+    return filterAndSortProducts(capped, options);
   }
 
   // Fallback gracefully if live store has 0 products in draft state
@@ -309,7 +508,53 @@ export async function getProducts(options?: {
   return fallback;
 }
 
-function filterAndSortProducts(products: Product[], options?: any): Product[] {
+/**
+ * Fetch a collection mapped by collection routing (construction collections,
+ * the shop-all collection) in its admin-configured manual order
+ * (COLLECTION_DEFAULT, reverse false), fully paginated.
+ *
+ * A collection that exists but contains no products is `ok` with an empty
+ * list (a valid zero-result state). A handle that does not resolve is
+ * `missing-collection` — a configuration error the caller must surface, never
+ * something to fall back from by showing unrelated products. Transport
+ * failures are `fetch-error` (the exception is already logged); the caller
+ * must not present a partial catalogue as complete.
+ */
+export async function getRoutedCollectionProducts(
+  handle: string,
+  options?: { country?: string; language?: string }
+): Promise<
+  | { status: 'ok'; products: Product[] }
+  | { status: 'missing-collection' }
+  | { status: 'fetch-error' }
+> {
+  try {
+    const { collection, products } = await fetchCollectionProducts(handle, {
+      country: options?.country || 'US',
+      language: options?.language || 'EN',
+      // Page size parity with /shop (250, the Storefront API max): without a
+      // limit the routed fetch would page a large collection 25 products at
+      // a time. Completeness is unaffected — the loop still runs to
+      // hasNextPage: false.
+      limit: 250,
+      complete: true
+    });
+
+    if (!collection) {
+      console.error(
+        `Collection routing: collection '${handle}' not found in Shopify. Check CONSTRUCTION_COLLECTION_MAP.`
+      );
+      return { status: 'missing-collection' };
+    }
+
+    return { status: 'ok', products };
+  } catch (error) {
+    console.error(`[Collection Routing Fetch Failure: ${handle}]`, error);
+    return { status: 'fetch-error' };
+  }
+}
+
+export function filterAndSortProducts(products: Product[], options?: any): Product[] {
   let result = [...products];
 
   if (options?.material && options.material !== 'all') {

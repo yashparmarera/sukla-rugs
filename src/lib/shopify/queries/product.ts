@@ -10,12 +10,16 @@ export const getProductQuery = `
 `;
 
 export const getProductsQuery = `
-  query getProducts($first: Int = 25, $query: String, $sortKey: ProductSortKeys, $reverse: Boolean, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {
-    products(first: $first, query: $query, sortKey: $sortKey, reverse: $reverse) {
+  query getProducts($first: Int = 25, $after: String, $query: String, $sortKey: ProductSortKeys, $reverse: Boolean, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {
+    products(first: $first, after: $after, query: $query, sortKey: $sortKey, reverse: $reverse) {
       edges {
         node {
           ...product
         }
+      }
+      pageInfo {
+        hasNextPage
+        endCursor
       }
     }
   }
@@ -23,7 +27,7 @@ export const getProductsQuery = `
 `;
 
 export const getCollectionProductsQuery = `
-  query getCollectionProducts($handle: String!, $first: Int = 25, $sortKey: ProductCollectionSortKeys, $reverse: Boolean, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {
+  query getCollectionProducts($handle: String!, $first: Int = 25, $after: String, $sortKey: ProductCollectionSortKeys, $reverse: Boolean, $country: CountryCode, $language: LanguageCode) @inContext(country: $country, language: $language) {
     collection(handle: $handle) {
       id
       handle
@@ -34,11 +38,15 @@ export const getCollectionProductsQuery = `
         url
         altText
       }
-      products(first: $first, sortKey: $sortKey, reverse: $reverse) {
+      products(first: $first, after: $after, sortKey: $sortKey, reverse: $reverse) {
         edges {
           node {
             ...product
           }
+        }
+        pageInfo {
+          hasNextPage
+          endCursor
         }
       }
     }
