@@ -34,6 +34,7 @@ const POPULAR_SEARCHES: FooterLink[] = [
   { label: 'Custom Rugs', href: '/custom-rugs' },
   { label: 'Hand Knotted Rugs', href: shopHref('construction', 'hand-knotted') },
   { label: 'Hand Tufted Rugs', href: shopHref('construction', 'hand-tufted') },
+  { label: 'Geometric Rugs', href: shopHref('style', 'geometric') },
   { label: 'Runners', href: shopHref('collection', 'runners') },
   { label: 'Round Rugs', href: shopHref('collection', 'round-rugs') },
   { label: 'Rugs for Living Room', href: shopHref('room', 'living-room') },

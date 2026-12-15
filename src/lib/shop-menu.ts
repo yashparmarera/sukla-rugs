@@ -44,6 +44,7 @@ export const SHOP_MENU: readonly ShopMenuColumn[] = [
       item('Traditional', 'style', 'traditional'),
       item('Modern', 'style', 'modern'),
       item('Contemporary', 'style', 'contemporary'),
+      item('Geometric', 'style', 'geometric'),
       item('Abstract', 'style', 'abstract'),
       item('Solid', 'style', 'minimalist'),
       item('Neutral', 'style', 'neutral')
