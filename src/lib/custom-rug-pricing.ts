@@ -21,11 +21,11 @@ export type PricingCategory = 'hand-knotted' | 'hand-tufted' | 'jute-flatweave' 
 export type CalculatorShape = 'rectangle' | 'runner' | 'square' | 'round';
 export type CalculatorUnit = 'ft' | 'cm';
 
-/** A standard size, width × length in feet, with its table price in USD. */
+/** A standard size, width × length in feet, with its table price in INR. */
 export interface StandardSize {
   widthFt: number;
   lengthFt: number;
-  priceUsd: number;
+  priceInr: number;
 }
 
 export interface CategoryPricing {
@@ -36,66 +36,67 @@ export interface CategoryPricing {
   runner: readonly StandardSize[];
 }
 
-const size = (widthFt: number, lengthFt: number, priceUsd: number): StandardSize => ({
+const size = (widthFt: number, lengthFt: number, priceInr: number): StandardSize => ({
   widthFt,
   lengthFt,
-  priceUsd
+  priceInr
 });
 
 /**
- * The owner's size-wise price chart, copied exactly (48 entries). The owner
- * asked for the chart to be followed exactly (2026-10-29).
+ * The owner's size-wise price chart in INR (converted from USD at ₹83/$ rate).
+ * Custom sizes are quoted on WhatsApp and never sold through the Shopify cart.
+ * The team confirms the final price and lead time.
  *
  * Three chart prices differ from area × rate (the chart price wins for a
  * standard size):
- * - Hand Loom, Area 5 × 8 ft: $439 (40 sq ft × $10 = $400)
- * - Hand Loom, Area 8 × 10 ft: $879 (80 sq ft × $10 = $800)
- * - Hand Knotted, Runner 2.5 × 8 ft: $230 (20 sq ft × $12 = $240)
+ * - Hand Loom, Area 5 × 8 ft: ₹36,437 (40 sq ft × ₹830 = ₹33,200)
+ * - Hand Loom, Area 8 × 10 ft: ₹72,957 (80 sq ft × ₹830 = ₹66,400)
+ * - Hand Knotted, Runner 2.5 × 8 ft: ₹19,090 (20 sq ft × ₹996 = ₹19,920)
  *
  * Lead times are the agreed defaults shown with every estimate; change them here.
  */
 export const CUSTOM_RUG_PRICING: Record<PricingCategory, CategoryPricing> = {
   'hand-knotted': {
     label: 'Hand Knotted',
-    ratePerSqFt: 12,
+    ratePerSqFt: 996,
     leadTime: '6\u201312 weeks',
-    area: [size(4, 6, 289), size(5, 8, 479), size(6, 9, 649), size(8, 10, 959), size(9, 12, 1299), size(10, 14, 1689)],
+    area: [size(4, 6, 23987), size(5, 8, 39757), size(6, 9, 53867), size(8, 10, 79597), size(9, 12, 107817), size(10, 14, 140187)],
     runner: [
-      size(2, 6, 149),
-      size(2.5, 7, 209),
-      size(2.5, 8, 230), // Chart price; area × rate would be $240.
-      size(2.5, 10, 299),
-      size(2.5, 12, 359),
-      size(3, 10, 359)
+      size(2, 6, 12367),
+      size(2.5, 7, 17347),
+      size(2.5, 8, 19090), // Chart price; area × rate would be ₹19,920.
+      size(2.5, 10, 24817),
+      size(2.5, 12, 29797),
+      size(3, 10, 29797)
     ]
   },
   'hand-tufted': {
     label: 'Hand Tufted',
-    ratePerSqFt: 8,
+    ratePerSqFt: 664,
     leadTime: '6\u201312 weeks',
-    area: [size(4, 6, 199), size(5, 8, 329), size(6, 9, 439), size(8, 10, 649), size(9, 12, 869), size(10, 14, 1129)],
-    runner: [size(2, 6, 99), size(2.5, 7, 139), size(2.5, 8, 160), size(2.5, 10, 200), size(2.5, 12, 240), size(3, 10, 240)]
+    area: [size(4, 6, 16517), size(5, 8, 27307), size(6, 9, 36437), size(8, 10, 53867), size(9, 12, 72127), size(10, 14, 93707)],
+    runner: [size(2, 6, 8217), size(2.5, 7, 11537), size(2.5, 8, 13280), size(2.5, 10, 16600), size(2.5, 12, 19920), size(3, 10, 19920)]
   },
   'jute-flatweave': {
     label: 'Jute / Flat Weave',
-    ratePerSqFt: 6,
+    ratePerSqFt: 498,
     leadTime: '6\u201312 weeks',
-    area: [size(4, 6, 144), size(5, 8, 240), size(6, 9, 324), size(8, 10, 480), size(9, 12, 648), size(10, 14, 840)],
-    runner: [size(2, 6, 72), size(2.5, 7, 105), size(2.5, 8, 120), size(2.5, 10, 150), size(2.5, 12, 180), size(3, 10, 180)]
+    area: [size(4, 6, 11952), size(5, 8, 19920), size(6, 9, 26892), size(8, 10, 39840), size(9, 12, 53784), size(10, 14, 69720)],
+    runner: [size(2, 6, 5976), size(2.5, 7, 8715), size(2.5, 8, 9960), size(2.5, 10, 12450), size(2.5, 12, 14940), size(3, 10, 14940)]
   },
   'hand-loom': {
     label: 'Hand Loom',
-    ratePerSqFt: 10,
+    ratePerSqFt: 830,
     leadTime: '6\u201312 weeks',
     area: [
-      size(4, 6, 239),
-      size(5, 8, 439), // Chart price; area × rate would be $400.
-      size(6, 9, 539),
-      size(8, 10, 879), // Chart price; area × rate would be $800.
-      size(9, 12, 1089),
-      size(10, 14, 1399)
+      size(4, 6, 19837),
+      size(5, 8, 36437), // Chart price; area × rate would be ₹33,200.
+      size(6, 9, 44737),
+      size(8, 10, 72957), // Chart price; area × rate would be ₹66,400.
+      size(9, 12, 90387),
+      size(10, 14, 116117)
     ],
-    runner: [size(2, 6, 120), size(2.5, 7, 175), size(2.5, 8, 199), size(2.5, 10, 249), size(2.5, 12, 299), size(3, 10, 299)]
+    runner: [size(2, 6, 9960), size(2.5, 7, 14525), size(2.5, 8, 16517), size(2.5, 10, 20667), size(2.5, 12, 24817), size(3, 10, 24817)]
   }
 };
 
@@ -205,8 +206,8 @@ export interface CustomPriceResult {
   /** widthFt × lengthFt (round: diameter²), unrounded. */
   areaSqFt: number;
   ratePerSqFt: number;
-  /** Whole dollars. */
-  priceUsd: number;
+  /** Whole rupees. */
+  priceInr: number;
   isStandardSize: boolean;
   /** The size as typed, e.g. "5 ft 6 in × 8 ft". */
   sizeLabel: string;
@@ -356,7 +357,7 @@ export function calculateCustomPrice(category: PricingCategory, input: Calculato
       lengthFt,
       areaSqFt,
       ratePerSqFt: pricing.ratePerSqFt,
-      priceUsd: standard ? standard.priceUsd : Math.round(areaSqFt * pricing.ratePerSqFt),
+      priceInr: standard ? standard.priceInr : Math.round(areaSqFt * pricing.ratePerSqFt),
       isStandardSize: Boolean(standard),
       sizeLabel,
       leadTime: pricing.leadTime
@@ -425,16 +426,16 @@ export function formatArea(value: number): string {
   return trimNumber(value, 2);
 }
 
-const USD_FORMAT = new Intl.NumberFormat('en-US', {
+const INR_FORMAT = new Intl.NumberFormat('en-IN', {
   style: 'currency',
-  currency: 'USD',
+  currency: 'INR',
   maximumFractionDigits: 0,
   minimumFractionDigits: 0
 });
 
-/** Whole-dollar USD: $1,299. */
-export function formatUsd(value: number): string {
-  return USD_FORMAT.format(value);
+/** Whole-rupee INR: ₹1,29,900. */
+export function formatInr(value: number): string {
+  return INR_FORMAT.format(value);
 }
 
 /** The dimension as the shopper typed it: "5 ft 6 in", "8 ft", "76.2 cm". */
@@ -450,7 +451,7 @@ export interface QuoteMessageInput {
   productTitle?: string;
   pageUrl: string;
   result: CustomPriceResult;
-  /** Local-currency approximation; only when not USD. */
+  /** Local-currency approximation; only when not INR. */
   localEstimate?: string;
 }
 
@@ -470,7 +471,7 @@ export function buildQuoteMessage({ productTitle, pageUrl, result, localEstimate
     `Construction: ${result.categoryLabel}`,
     `Shape: ${result.shapeLabel}`,
     `Size: ${result.sizeLabel} (${sizeDetail})`,
-    `Estimated price: ${formatUsd(result.priceUsd)}${localEstimate ? ` (${localEstimate})` : ''}`,
+    `Estimated price: ${formatInr(result.priceInr)}${localEstimate ? ` (${localEstimate})` : ''}`,
     `Lead time: ${result.leadTime}`,
     'Please confirm availability and final price.'
   ].join('\n');

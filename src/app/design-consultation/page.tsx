@@ -17,7 +17,7 @@ export default function DesignConsultationPage() {
     roomType: 'Living Room',
     dimensions: '',
     stylePreference: 'Traditional Oushak',
-    budget: '$2,500 - $5,000',
+    budget: '₹2,00,000 - ₹4,00,000',
     notes: ''
   });
 
@@ -117,10 +117,10 @@ export default function DesignConsultationPage() {
                     onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                     className="w-full bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none"
                   >
-                    <option value="$1,500 - $2,500">$1,500 - $2,500</option>
-                    <option value="$2,500 - $5,000">$2,500 - $5,000</option>
-                    <option value="$5,000 - $10,000">$5,000 - $10,000</option>
-                    <option value="$10,000+">$10,000+ (Bespoke Project)</option>
+                    <option value="₹1,25,000 - ₹2,00,000">₹1,25,000 - ₹2,00,000</option>
+                    <option value="₹2,00,000 - ₹4,00,000">₹2,00,000 - ₹4,00,000</option>
+                    <option value="₹4,00,000 - ₹8,00,000">₹4,00,000 - ₹8,00,000</option>
+                    <option value="₹8,00,000+">₹8,00,000+ (Bespoke Project)</option>
                   </select>
                 </div>
               </div>

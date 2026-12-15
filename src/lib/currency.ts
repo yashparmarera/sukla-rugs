@@ -49,7 +49,7 @@ const COUNTRY_CURRENCY: Record<string, string> = {
   US: 'USD'
 };
 
-export const STORE_CURRENCY = 'USD';
+export const STORE_CURRENCY = 'INR';
 
 /** True when the store offers this country (used to validate auto-detected countries). */
 export function isSupportedCountry(countryCode: string): boolean {

@@ -21,7 +21,7 @@ import {
   emptyDimension,
   formatArea,
   formatFeet,
-  formatUsd,
+  formatInr,
   getFieldLabels,
   getPreviewDimensions,
   getPricingCategory,
@@ -181,7 +181,7 @@ const CalculatorPanel: React.FC<CalculatorPanelProps> = ({ product, fixedCategor
   };
 
   const result = calculated?.result;
-  const local = result ? format(result.priceUsd, 'USD') : null;
+  const local = result ? format(result.priceInr, 'INR') : null;
   const localEstimate = local?.approximate ? local.text : undefined;
   const quoteHref =
     calculated && result
@@ -328,7 +328,7 @@ const CalculatorPanel: React.FC<CalculatorPanelProps> = ({ product, fixedCategor
           </span>
           {pricing && (
             <span className="nums text-xs font-sans text-[var(--sukla-charcoal)]/70">
-              {formatUsd(pricing.ratePerSqFt)} per sq ft
+              {formatInr(pricing.ratePerSqFt)} per sq ft
             </span>
           )}
         </div>
@@ -413,7 +413,7 @@ const CalculatorPanel: React.FC<CalculatorPanelProps> = ({ product, fixedCategor
           {result && (
             <div className="border-t border-[var(--sukla-muted-border)] pt-4 space-y-1.5">
               <span className="eyebrow text-xs text-[var(--sukla-charcoal)] block">Estimated price</span>
-              <p className="nums text-2xl font-medium text-[var(--sukla-charcoal)]">{formatUsd(result.priceUsd)}</p>
+              <p className="nums text-2xl font-medium text-[var(--sukla-charcoal)]">{formatInr(result.priceInr)}</p>
               {localEstimate && (
                 <p className="nums text-sm font-sans text-[var(--sukla-charcoal)]/70">{localEstimate}</p>
               )}
@@ -458,7 +458,7 @@ const CalculatorPanel: React.FC<CalculatorPanelProps> = ({ product, fixedCategor
                 widthFt: result.widthFt,
                 lengthFt: result.lengthFt,
                 areaSqFt: result.areaSqFt,
-                priceUsd: result.priceUsd,
+                priceInr: result.priceInr,
                 isStandardSize: result.isStandardSize
               })
             }

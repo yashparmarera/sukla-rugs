@@ -19,7 +19,9 @@ interface CartDrawerProps {
   onClose: () => void;
 }
 
-const FREE_SHIPPING_THRESHOLD = 2500;
+// Threshold in the store currency (INR). Approximately equivalent to the former $2,500 USD.
+const FREE_SHIPPING_THRESHOLD_INR = 200000;
+const FREE_SHIPPING_THRESHOLD_USD = 2500;
 
 export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
   const { format } = useCurrency();
@@ -52,11 +54,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   const subtotal = cart ? parseFloat(cart.cost.subtotalAmount.amount) : 0;
-  const currencyCode = cart?.cost.subtotalAmount.currencyCode ?? 'USD';
+  const currencyCode = cart?.cost.subtotalAmount.currencyCode ?? 'INR';
   const subtotalDisplay = format(subtotal, currencyCode);
-  // The shipping threshold is defined in USD. It is not converted for other
-  // currencies (that would invent an exchange rate), so it is shown for USD only.
-  const showShippingThreshold = currencyCode === 'USD';
+  // Show the free-shipping progress bar for both INR (store currency) and USD visitors.
+  const FREE_SHIPPING_THRESHOLD = currencyCode === 'INR' ? FREE_SHIPPING_THRESHOLD_INR : FREE_SHIPPING_THRESHOLD_USD;
+  const showShippingThreshold = currencyCode === 'INR' || currencyCode === 'USD';
   const progressToFreeShipping = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
   const remainingForFreeShipping = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
 
