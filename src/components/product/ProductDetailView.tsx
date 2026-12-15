@@ -345,8 +345,6 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       ['Shape', getPlainValues(m.shape)],
       ['Format', getPlainValues(m.rug_format)],
       ['Suitable rooms', getFacetValues('room', m.room)],
-      ['Colours', getPlainValues(m.palette)],
-      ['Color family', text(m.color_family)],
       ['Origin', text(m.origin_region)],
       ['Pile height', text(m.pile_height)],
       ['Weight', text(m.weight)],

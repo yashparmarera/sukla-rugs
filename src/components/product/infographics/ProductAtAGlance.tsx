@@ -5,8 +5,8 @@ import { InfographicIcon } from '@/components/product/infographics/InfographicIc
 import { ShapeSilhouette } from '@/components/product/infographics/ShapeSilhouette';
 import { KnotDensityGauge, PileHeightGauge } from '@/components/product/infographics/Gauges';
 
-const TILE = 'min-w-0 border border-[var(--sukla-muted-border)] bg-white p-4 space-y-2';
-const VALUE = 'heading text-sm text-[var(--sukla-charcoal)] break-words';
+const TILE = 'min-w-0 border border-[var(--sukla-muted-border)] bg-white px-3 py-2.5 space-y-1.5';
+const VALUE = 'heading text-xs text-[var(--sukla-charcoal)] break-words';
 
 const TileTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <h3 className="eyebrow text-[10px] text-[var(--sukla-charcoal)]/70">{children}</h3>
@@ -14,10 +14,10 @@ const TileTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
 /** Icon + label rows for material and room lists. */
 const IconList: React.FC<{ items: { label: string; icon: IconName }[] }> = ({ items }) => (
-  <ul className="space-y-1.5">
+  <ul className="space-y-1">
     {items.map((item) => (
-      <li key={item.label} className="flex items-center gap-2 min-w-0">
-        <InfographicIcon name={item.icon} className="w-5 h-5 text-[var(--sukla-charcoal)]" />
+      <li key={item.label} className="flex items-center gap-1.5 min-w-0">
+        <InfographicIcon name={item.icon} className="shrink-0 w-4 h-4 text-[var(--sukla-charcoal)]" />
         <span className={VALUE}>{item.label}</span>
       </li>
     ))}
@@ -30,14 +30,14 @@ function renderTile(tile: GlanceTile): React.ReactNode {
       return (
         <li
           key={tile.kind}
-          className="min-w-0 border border-[var(--sukla-muted-border)] bg-white p-4 col-span-full flex gap-4 items-start"
+          className="min-w-0 border border-[var(--sukla-muted-border)] bg-white px-3 py-2.5 flex gap-3 items-start"
         >
-          <InfographicIcon name={tile.icon} className="w-8 h-8 text-[var(--sukla-terracotta)]" />
-          <div className="min-w-0 space-y-1">
+          <InfographicIcon name={tile.icon} className="shrink-0 w-5 h-5 mt-0.5 text-[var(--sukla-terracotta)]" />
+          <div className="min-w-0 space-y-0.5">
             <TileTitle>{tile.title}</TileTitle>
             <p className={VALUE}>{tile.label}</p>
             {tile.summary && (
-              <p className="text-xs font-sans leading-relaxed text-[var(--sukla-charcoal)]/75">{tile.summary}</p>
+              <p className="text-[11px] font-sans leading-snug text-[var(--sukla-charcoal)]/70 line-clamp-2">{tile.summary}</p>
             )}
           </div>
         </li>
@@ -61,7 +61,7 @@ function renderTile(tile: GlanceTile): React.ReactNode {
       return (
         <li key={tile.kind} className={TILE}>
           <TileTitle>{tile.title}</TileTitle>
-          <InfographicIcon name="knots" className="w-8 h-8 text-[var(--sukla-charcoal)]" />
+          <InfographicIcon name="knots" className="w-5 h-5 text-[var(--sukla-charcoal)]" />
           <KnotDensityGauge knots={tile.knots} />
         </li>
       );
@@ -72,12 +72,12 @@ function renderTile(tile: GlanceTile): React.ReactNode {
           {tile.shape ? (
             <ShapeSilhouette shape={tile.shape.key} ratio={tile.size?.ratio} />
           ) : (
-            <InfographicIcon name="size" className="w-8 h-8 text-[var(--sukla-charcoal)]" />
+            <InfographicIcon name="size" className="w-5 h-5 text-[var(--sukla-charcoal)]" />
           )}
           <div>
             {tile.shape && <p className={VALUE}>{tile.shape.label}</p>}
             {tile.size && (
-              <p className={`nums ${tile.shape ? 'text-xs font-sans text-[var(--sukla-charcoal)]/75' : VALUE}`}>
+              <p className={`nums ${tile.shape ? 'text-[11px] font-sans text-[var(--sukla-charcoal)]/75' : VALUE}`}>
                 {tile.size.label}
               </p>
             )}
@@ -89,14 +89,14 @@ function renderTile(tile: GlanceTile): React.ReactNode {
         <li key={tile.kind} className={TILE}>
           <TileTitle>{tile.title}</TileTitle>
           {tile.origin && (
-            <div className="flex items-center gap-2 min-w-0">
-              <InfographicIcon name="origin" className="w-5 h-5 text-[var(--sukla-charcoal)]" />
+            <div className="flex items-center gap-1.5 min-w-0">
+              <InfographicIcon name="origin" className="shrink-0 w-4 h-4 text-[var(--sukla-charcoal)]" />
               <span className={VALUE}>{tile.origin}</span>
             </div>
           )}
           {tile.craftTime && (
-            <div className="flex items-center gap-2 min-w-0">
-              <InfographicIcon name="craft-time" className="w-5 h-5 text-[var(--sukla-charcoal)]" />
+            <div className="flex items-center gap-1.5 min-w-0">
+              <InfographicIcon name="craft-time" className="shrink-0 w-4 h-4 text-[var(--sukla-charcoal)]" />
               <span className={VALUE}>
                 {tile.origin && (
                   <span className="block text-[10px] font-sans text-[var(--sukla-charcoal)]/70">Craft time</span>
@@ -129,7 +129,7 @@ export const ProductAtAGlance: React.FC<ProductAtAGlanceProps> = ({ product, sel
       <h2 id="pdp-at-a-glance-title" className="eyebrow text-xs text-[var(--sukla-charcoal)]/70">
         At a glance
       </h2>
-      <ul role="list" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3 gap-3">
+      <ul role="list" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5 gap-2">
         {tiles.map(renderTile)}
       </ul>
     </section>
