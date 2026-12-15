@@ -46,13 +46,15 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
 
   // Collection routing (favourites-first ordering). resolveShopProductSource
   // returns null while COLLECTION_ROUTING_ENABLED is false, so the default
-  // path below is byte-for-byte today's behaviour. Only 'construction' and
-  // 'shop-all' sources take the routed branch; 'named' and 'all-products'
-  // use the default path (named collections always keep precedence —
-  // Runners + Hand-knotted filters within Runners, never a broader source).
+  // path below is byte-for-byte today's behaviour. Only 'construction',
+  // 'style' and 'shop-all' sources take the routed branch; 'named' and
+  // 'all-products' use the default path (named collections always keep
+  // precedence — Runners + Hand-knotted filters within Runners, never a
+  // broader source).
   const source = resolveShopProductSource({
     collection: filters.collection,
-    construction: filters.construction
+    construction: filters.construction,
+    style: filters.style
   });
 
   // Distinguishes a mapped collection that is missing in Shopify (a
@@ -63,7 +65,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
 
   let products: Awaited<ReturnType<typeof getProducts>>;
 
-  if (source && (source.kind === 'construction' || source.kind === 'shop-all')) {
+  if (source && (source.kind === 'construction' || source.kind === 'style' || source.kind === 'shop-all')) {
     const routed = await getRoutedCollectionProducts(source.handle, { country });
 
     if (routed.status === 'fetch-error') {
@@ -85,14 +87,23 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
         sortBy: params.sortBy
       });
 
-      // A construction source already expresses the construction filter, so
-      // it is omitted here; every other filter narrows locally. Shop-all
-      // keeps the full filter set (construction would not be set here, but
-      // material-only stays on the all-rugs order with material narrowing).
-      routedProducts = applyShopFilters(
-        routedProducts,
-        source.kind === 'construction' ? { ...filters, construction: undefined } : filters
-      );
+      // Each routed source drops the filter key(s) the collection itself
+      // already expresses; every other filter narrows locally. A
+      // construction source omits construction (style still narrows locally,
+      // which is exactly the construction + style behaviour). A style source
+      // omits style — the collection IS the style filter, so local style
+      // matching must never re-run over its membership (other catalogue
+      // products with Geometric-looking metafields/tags must not bleed in).
+      // Shop-all keeps the full filter set (construction would not be set
+      // there, but material-only stays on the all-rugs order with material
+      // narrowing).
+      const localFilters =
+        source.kind === 'construction'
+          ? { ...filters, construction: undefined }
+          : source.kind === 'style'
+            ? { ...filters, style: undefined }
+            : filters;
+      routedProducts = applyShopFilters(routedProducts, localFilters);
 
       products = routedProducts;
     }
@@ -179,8 +190,10 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
               {configurationError && process.env.NODE_ENV === 'development' && (
                 <div className="mb-6 border border-[var(--sukla-terracotta-text)] bg-[var(--sukla-cream)] px-4 py-3 font-sans text-sm text-[var(--sukla-charcoal)]">
                   <strong>Configuration error:</strong> the mapped Shopify collection was not found. Check{' '}
-                  <code>CONSTRUCTION_COLLECTION_MAP</code> in{' '}
-                  <code>src/lib/collection-routing.ts</code>.
+                  <code>
+                    {source && source.kind === 'style' ? 'STYLE_COLLECTION_MAP' : 'CONSTRUCTION_COLLECTION_MAP'}
+                  </code>{' '}
+                  in <code>src/lib/collection-routing.ts</code>.
                 </div>
               )}
 

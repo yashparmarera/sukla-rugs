@@ -2,6 +2,7 @@ import { createStorefrontApiClient } from '@shopify/storefront-api-client';
 import { Collection, Product, Cart, CartItem, ProductImage, ProductVariant } from '@/types';
 import { getProductQuery, getProductsQuery, getCollectionProductsQuery, getProductsByIdsQuery } from './queries/product';
 import { getCollectionQuery, getCollectionsQuery } from './queries/collection';
+import { getSearchQuery } from './queries/search';
 import { createCartMutation, addToCartMutation, updateCartMutation, removeFromCartMutation, getCartQuery } from './mutations/cart';
 import { MOCK_COLLECTIONS, MOCK_PRODUCTS } from './mock-data';
 import type { LocalizedCountry } from '@/lib/localization';
@@ -542,7 +543,7 @@ export async function getRoutedCollectionProducts(
 
     if (!collection) {
       console.error(
-        `Collection routing: collection '${handle}' not found in Shopify. Check CONSTRUCTION_COLLECTION_MAP.`
+        `Collection routing: collection '${handle}' not found in Shopify. Check CONSTRUCTION_COLLECTION_MAP / STYLE_COLLECTION_MAP in src/lib/collection-routing.ts.`
       );
       return { status: 'missing-collection' };
     }
@@ -787,6 +788,124 @@ export async function searchProducts(
   options?: { country?: string; language?: string }
 ): Promise<Product[]> {
   return getProducts({ query, ...options });
+}
+
+/* ==========================================
+   STOREFRONT SEARCH (header search modal)
+   ========================================== */
+
+/** Thumbnail for a search suggestion row. `null` when the product has no image. */
+export interface SearchSuggestionImage {
+  url: string;
+  altText: string;
+}
+
+/** Slim product shape for suggestion rows: enough for a row, nothing more. */
+export interface SearchSuggestionProduct {
+  id: string;
+  handle: string;
+  title: string;
+  image: SearchSuggestionImage | null;
+  /** Minimum variant price, already resolved for the requested country. */
+  price: { amount: string; currencyCode: string };
+}
+
+export interface SearchSuggestionCollection {
+  title: string;
+  handle: string;
+}
+
+export interface SearchSuggestionArticle {
+  title: string;
+  handle: string;
+}
+
+export interface StorefrontSearchResults {
+  products: SearchSuggestionProduct[];
+  collections: SearchSuggestionCollection[];
+  articles: SearchSuggestionArticle[];
+}
+
+/** Products shown per search; collections and articles are capped after mapping. */
+const MAX_SEARCH_PRODUCTS = 8;
+const MAX_SEARCH_COLLECTIONS = 5;
+const MAX_SEARCH_ARTICLES = 5;
+
+/** One node of the Storefront `search` connection (Product or Article). */
+interface SearchNode {
+  __typename?: string;
+  id?: string;
+  handle?: string;
+  title?: string;
+  featuredImage?: { url?: string; altText?: string | null } | null;
+  priceRange?: { minVariantPrice?: { amount?: string; currencyCode?: string } } | null;
+}
+
+/** Raw shape of {@link getSearchQuery}. */
+interface SearchQueryData {
+  search?: { edges?: Array<{ node?: SearchNode | null }> };
+  collections?: { edges?: Array<{ node?: { title?: string; handle?: string } | null }> };
+}
+
+/**
+ * Live search suggestions from the Storefront API `search(query:)` connection
+ * plus matching collections, priced for the requested country. Returns null
+ * when the Storefront API is unavailable so the route can answer 502 — this
+ * path never falls back to mock catalog data.
+ */
+export async function searchStorefront(
+  query: string,
+  options?: { country?: string; language?: string }
+): Promise<StorefrontSearchResults | null> {
+  const res = await shopifyFetch<SearchQueryData>({
+    query: getSearchQuery,
+    variables: {
+      query,
+      first: 12,
+      country: options?.country || 'US',
+      language: options?.language || 'EN'
+    }
+  });
+
+  if (!res?.search) return null;
+
+  const products: SearchSuggestionProduct[] = [];
+  const articles: SearchSuggestionArticle[] = [];
+  for (const edge of res.search.edges ?? []) {
+    const node = edge?.node;
+    if (!node?.handle || !node.title) continue;
+
+    if (node.__typename === 'Article') {
+      articles.push({ title: node.title, handle: node.handle });
+      continue;
+    }
+
+    // Only nodes with a price range are products; Article nodes never have one.
+    const price = node.priceRange?.minVariantPrice;
+    if (!price?.amount || !price.currencyCode) continue;
+    products.push({
+      id: node.id || `gid://shopify/Product/${node.handle}`,
+      handle: node.handle,
+      title: node.title,
+      image:
+        node.featuredImage?.url
+          ? { url: node.featuredImage.url, altText: node.featuredImage.altText || '' }
+          : null,
+      price: { amount: price.amount, currencyCode: price.currencyCode }
+    });
+  }
+
+  const collections: SearchSuggestionCollection[] = [];
+  for (const edge of res.collections?.edges ?? []) {
+    const node = edge?.node;
+    if (node?.title && node.handle) collections.push({ title: node.title, handle: node.handle });
+  }
+
+  return {
+    products: products.slice(0, MAX_SEARCH_PRODUCTS),
+    collections: collections.slice(0, MAX_SEARCH_COLLECTIONS),
+    articles: articles.slice(0, MAX_SEARCH_ARTICLES)
+  };
 }
 
 /* ==========================================
