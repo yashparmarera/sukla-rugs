@@ -4,6 +4,8 @@ export type AnalyticsEvent =
   | 'product_view'
   | 'collection_view'
   | 'search'
+  | 'search_open'
+  | 'search_result_click'
   | 'filter'
   | 'add_to_cart'
   | 'remove_from_cart'

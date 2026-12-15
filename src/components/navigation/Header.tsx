@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ShoppingBag, User, Heart, Menu, X } from 'lucide-react';
+import { ShoppingBag, User, Heart, Menu, X, Search } from 'lucide-react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { CountrySelector } from '@/components/navigation/CountrySelector';
@@ -14,6 +14,7 @@ import { getLocalCart } from '@/lib/shopify/local-cart';
 
 // Interaction-only UI: loaded the first time the shopper opens it.
 const CartDrawer = dynamic(() => import('@/components/cart/CartDrawer').then((m) => m.CartDrawer));
+const SearchModal = dynamic(() => import('@/components/navigation/SearchModal').then((m) => m.SearchModal));
 const MobileMenu = dynamic(() => import('@/components/navigation/MobileMenu').then((m) => m.MobileMenu));
 import { useWishlist } from '@/components/providers/WishlistProvider';
 
@@ -22,6 +23,8 @@ export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
   // Empty on the server and during hydration, so the badge only appears after mount.
   const { ids: wishlistIds } = useWishlist();
   const wishlistCount = wishlistIds.length;
@@ -32,6 +35,29 @@ export const Header: React.FC = () => {
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // "/" and Ctrl/Cmd+K open search. "/" is ignored while the shopper is
+  // typing in a field so it is never hijacked from a form.
+  useEffect(() => {
+    const handleSearchShortcut = (event: KeyboardEvent) => {
+      const target = event.target;
+      const isTypingInField =
+        target instanceof HTMLElement &&
+        (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
+
+      if (event.key === '/' && !isTypingInField) {
+        event.preventDefault();
+        searchButtonRef.current?.focus();
+        setSearchOpen(true);
+      } else if ((event.ctrlKey || event.metaKey) && (event.key === 'k' || event.key === 'K')) {
+        event.preventDefault();
+        searchButtonRef.current?.focus();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', handleSearchShortcut);
+    return () => window.removeEventListener('keydown', handleSearchShortcut);
   }, []);
 
   useEffect(() => {
@@ -130,6 +156,19 @@ export const Header: React.FC = () => {
               <CountrySelector />
             </div>
 
+            <button
+              ref={searchButtonRef}
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="p-1.5 hover:text-[var(--sukla-terracotta)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sukla-charcoal)]"
+              aria-label="Search"
+              aria-haspopup="dialog"
+              aria-expanded={searchOpen}
+              aria-controls="site-search-modal"
+            >
+              <Search className="w-5 h-5 stroke-[1.5]" />
+            </button>
+
             <Link
               href="/wishlist"
               className="p-1.5 hover:text-[var(--sukla-terracotta)] transition-colors relative"
@@ -177,6 +216,7 @@ export const Header: React.FC = () => {
       )}
 
       {/* Global Drawers & Modals */}
+      {searchOpen && <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />}
       {cartOpen && <CartDrawer isOpen={cartOpen} onClose={() => setCartOpen(false)} />}
     </>
   );

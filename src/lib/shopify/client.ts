@@ -2,6 +2,12 @@ import { createStorefrontApiClient } from '@shopify/storefront-api-client';
 import { Collection, Product, Cart, CartItem, ProductImage, ProductVariant } from '@/types';
 import { getProductQuery, getProductsQuery, getCollectionProductsQuery, getProductsByIdsQuery } from './queries/product';
 import { getCollectionQuery, getCollectionsQuery } from './queries/collection';
+import type {
+  SearchSuggestionArticle,
+  SearchSuggestionCollection,
+  SearchSuggestionProduct,
+  StorefrontSearchResults
+} from '@/lib/search-suggestions';
 import { getSearchQuery } from './queries/search';
 import { createCartMutation, addToCartMutation, updateCartMutation, removeFromCartMutation, getCartQuery } from './mutations/cart';
 import { MOCK_COLLECTIONS, MOCK_PRODUCTS } from './mock-data';
@@ -794,37 +800,13 @@ export async function searchProducts(
    STOREFRONT SEARCH (header search modal)
    ========================================== */
 
-/** Thumbnail for a search suggestion row. `null` when the product has no image. */
-export interface SearchSuggestionImage {
-  url: string;
-  altText: string;
-}
-
-/** Slim product shape for suggestion rows: enough for a row, nothing more. */
-export interface SearchSuggestionProduct {
-  id: string;
-  handle: string;
-  title: string;
-  image: SearchSuggestionImage | null;
-  /** Minimum variant price, already resolved for the requested country. */
-  price: { amount: string; currencyCode: string };
-}
-
-export interface SearchSuggestionCollection {
-  title: string;
-  handle: string;
-}
-
-export interface SearchSuggestionArticle {
-  title: string;
-  handle: string;
-}
-
-export interface StorefrontSearchResults {
-  products: SearchSuggestionProduct[];
-  collections: SearchSuggestionCollection[];
-  articles: SearchSuggestionArticle[];
-}
+export type {
+  SearchSuggestionImage,
+  SearchSuggestionProduct,
+  SearchSuggestionCollection,
+  SearchSuggestionArticle,
+  StorefrontSearchResults
+} from '@/lib/search-suggestions';
 
 /** Products shown per search; collections and articles are capped after mapping. */
 const MAX_SEARCH_PRODUCTS = 8;
