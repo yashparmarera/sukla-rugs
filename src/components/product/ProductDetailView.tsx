@@ -132,6 +132,47 @@ const RELATED_GRID_CLASSES: Record<number, string> = {
   4: 'grid-cols-2 lg:grid-cols-4'
 };
 
+// Built-in color name to CSS colour for the swatch dot.
+// Covers common rug colour names; unknown names show no dot.
+const COLOR_SWATCHES: Record<string, string> = {
+  orange: '#E8732A',
+  beige: '#D4B896',
+  floral: '#C9A0B0',
+  brown: '#8B5E3C',
+  yellow: '#E8C84A',
+  red: '#C0392B',
+  blue: '#2E6DA4',
+  green: '#3A7D44',
+  grey: '#8E8E8E',
+  gray: '#8E8E8E',
+  ivory: '#F5F0E8',
+  cream: '#F0EAD6',
+  white: '#F9F9F9',
+  black: '#1A1A1A',
+  pink: '#E8A0B0',
+  purple: '#7B5EA7',
+  teal: '#2E8B8B',
+  rust: '#B7472A',
+  terracotta: '#C1603F',
+  olive: '#808000',
+  charcoal: '#36454F',
+  gold: '#CFB53B',
+  navy: '#1B2A6B',
+  coral: '#FF6B6B',
+  sage: '#8FAF7E',
+  moss: '#6B7C45',
+  blush: '#F5BBBB',
+  saffron: '#F4A228',
+};
+
+function getSwatchColor(name: string): string | null {
+  return COLOR_SWATCHES[name.toLowerCase().trim()] ?? null;
+}
+
+function isColorOption(optionName: string): boolean {
+  return /^colou?r$/i.test(optionName.trim());
+}
+
 /** Plain text as a single fact value; empty text gives no value. */
 function text(value: string | undefined): FactValue[] {
   const label = value?.trim();
@@ -609,26 +650,60 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   <span className="eyebrow text-xs text-[var(--sukla-charcoal)]">{optionLabel}</span>
                   {sizeGuideButton}
                 </div>
-                <div className="grid grid-cols-4 gap-1.5" role="group" aria-label={optionLabel}>
-                  {product.variants.slice(0, 4).map((v) => {
-                    const selected = selectedVariant.id === v.id;
-                    return (
-                      <button
-                        key={v.id}
-                        type="button"
-                        onClick={() => handleSelectVariant(v)}
-                        aria-pressed={selected}
-                        className={`px-1.5 py-1.5 text-xs font-sans text-center border transition-all flex justify-center items-center whitespace-nowrap ${
-                          selected
-                            ? 'border-[var(--sukla-charcoal)] bg-white ring-1 ring-[var(--sukla-charcoal)] font-semibold'
-                            : 'border-[var(--sukla-muted-border)] hover:border-[var(--sukla-taupe)] bg-white'
-                        } ${v.availableForSale ? '' : 'text-[var(--sukla-taupe-text)] line-through'}`}
-                      >
-                        <span>{v.title}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                {isColorOption(optionLabel) ? (
+                  /* Color option — swatch dots with label, show all variants */
+                  <div className="flex flex-wrap gap-2" role="group" aria-label={optionLabel}>
+                    {product.variants.map((v) => {
+                      const selected = selectedVariant.id === v.id;
+                      const swatch = getSwatchColor(v.title);
+                      return (
+                        <button
+                          key={v.id}
+                          type="button"
+                          onClick={() => handleSelectVariant(v)}
+                          aria-pressed={selected}
+                          title={v.title}
+                          className={`flex items-center gap-1.5 px-2 py-1.5 text-xs font-sans border transition-all whitespace-nowrap ${
+                            selected
+                              ? 'border-[var(--sukla-charcoal)] bg-white ring-1 ring-[var(--sukla-charcoal)] font-semibold'
+                              : 'border-[var(--sukla-muted-border)] hover:border-[var(--sukla-taupe)] bg-white'
+                          } ${v.availableForSale ? '' : 'text-[var(--sukla-taupe-text)] line-through opacity-60'}`}
+                        >
+                          {swatch && (
+                            <span
+                              aria-hidden="true"
+                              className="inline-block w-3 h-3 rounded-full shrink-0 border border-black/10"
+                              style={{ backgroundColor: swatch }}
+                            />
+                          )}
+                          <span>{v.title}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  /* Size / other option — compact grid, first 4 */
+                  <div className="grid grid-cols-4 gap-1.5" role="group" aria-label={optionLabel}>
+                    {product.variants.slice(0, 4).map((v) => {
+                      const selected = selectedVariant.id === v.id;
+                      return (
+                        <button
+                          key={v.id}
+                          type="button"
+                          onClick={() => handleSelectVariant(v)}
+                          aria-pressed={selected}
+                          className={`px-1.5 py-1.5 text-xs font-sans text-center border transition-all flex justify-center items-center whitespace-nowrap ${
+                            selected
+                              ? 'border-[var(--sukla-charcoal)] bg-white ring-1 ring-[var(--sukla-charcoal)] font-semibold'
+                              : 'border-[var(--sukla-muted-border)] hover:border-[var(--sukla-taupe)] bg-white'
+                          } ${v.availableForSale ? '' : 'text-[var(--sukla-taupe-text)] line-through'}`}
+                        >
+                          <span>{v.title}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
 
