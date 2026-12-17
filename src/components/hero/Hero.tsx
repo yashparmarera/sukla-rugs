@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
-import { ArrowRight, Pause, Play } from 'lucide-react';
+import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 
 /**
@@ -23,34 +23,12 @@ const EYEBROW_BEARING = 0.047; // G
 const HEADING_BEARING = 0.047; // S
 
 export const Hero: React.FC = () => {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
-
-  const togglePlayback = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) {
-      video.play().catch(() => {
-        // Autoplay/play refused (for example a data-saver setting): the poster
-        // still carries the hero, so failing quietly is fine.
-      });
-      setIsPlaying(true);
-    } else {
-      video.pause();
-      setIsPlaying(false);
-    }
-  };
-
-  const controlButton =
-    'flex h-9 w-9 md:h-11 md:w-11 items-center justify-center rounded-full border border-white/70 bg-black/20 text-white backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-[var(--sukla-charcoal)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/40';
-
   return (
     <section className="relative w-full min-h-[100svh] overflow-hidden bg-[var(--sukla-charcoal)]">
       <h1 className="sr-only">Sukla Rugs: Handcrafted Rugs for Every Space</h1>
 
       {/* Video background, decorative: the headline below carries the message. */}
       <video
-        ref={videoRef}
         src={VIDEO_SRC}
         poster={VIDEO_POSTER}
         muted
@@ -71,7 +49,7 @@ export const Hero: React.FC = () => {
         className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent md:hidden"
       />
 
-      {/* Text, button and control */}
+      {/* Text and button */}
       <div className="pointer-events-none absolute inset-0 z-10 flex items-end md:items-center">
         <div className="w-full px-5 pb-10 pt-28 md:px-0 md:pb-0 md:pl-12 xl:pl-16 md:pt-24">
           <div className="max-w-xl md:max-w-none">
@@ -103,12 +81,6 @@ export const Hero: React.FC = () => {
                 <span>Explore Collections</span>
                 <ArrowRight size={17} strokeWidth={1.7} className="ml-2 h-3.5 w-3.5 sm:ml-3 sm:h-[17px] sm:w-[17px]" />
               </Button>
-
-              <div className="mt-5 flex items-center md:mt-6" role="group" aria-label="Hero video controls">
-                <button type="button" onClick={togglePlayback} className={controlButton} aria-label={isPlaying ? 'Pause video' : 'Play video'} title={isPlaying ? 'Pause video' : 'Play video'}>
-                  {isPlaying ? <Pause size={15} strokeWidth={1.6} /> : <Play size={15} strokeWidth={1.6} />}
-                </button>
-              </div>
             </div>
           </div>
         </div>
