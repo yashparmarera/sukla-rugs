@@ -40,7 +40,7 @@ const TERRACOTTA_LINK_CLASSES =
   'inline-flex items-center justify-center gap-2 font-sans uppercase tracking-[0.1em] text-xs transition-all duration-300 focus:outline-none focus:ring-1 focus:ring-[var(--sukla-charcoal)] px-7 py-3.5 bg-[var(--sukla-terracotta)] text-white hover:bg-[var(--sukla-terracotta-dark)] w-full';
 
 const FIELD_CLASSES =
-  'w-full min-h-[2.75rem] border border-[var(--sukla-muted-border)] bg-white px-3 py-2 text-sm font-sans nums text-[var(--sukla-charcoal)] focus:outline-none focus:ring-1 focus:ring-[var(--sukla-charcoal)] aria-[invalid=true]:border-rose-700';
+  'w-full min-h-[2.5rem] border border-[var(--sukla-muted-border)] bg-white px-3 py-1.5 text-sm font-sans nums text-[var(--sukla-charcoal)] focus:outline-none focus:ring-1 focus:ring-[var(--sukla-charcoal)] aria-[invalid=true]:border-rose-700';
 
 const INCHES_ERROR_PREFIX = 'Inches';
 
@@ -273,13 +273,13 @@ const CalculatorPanel: React.FC<CalculatorPanelProps> = ({ product, fixedCategor
   };
 
   return (
-    <div className={large ? 'space-y-4 w-full' : 'space-y-3'}>
+    <div className={large ? 'space-y-2 w-full' : 'space-y-2'}>
       <div className={large ? undefined : 'space-y-1.5'}>
         {large ? (
           <div className="relative">
             <div
               id={toggleId}
-              className="flex w-full items-center gap-3 px-4 py-3.5 text-left font-sans text-[var(--sukla-charcoal)] bg-[var(--sukla-charcoal)]/[0.04] backdrop-blur-md border border-[var(--sukla-charcoal)]/15 rounded-sm"
+              className="flex w-full items-center gap-3 px-4 py-2.5 text-left font-sans text-[var(--sukla-charcoal)] bg-[var(--sukla-charcoal)]/[0.04] backdrop-blur-md border border-[var(--sukla-charcoal)]/15 rounded-sm"
             >
               <SlidersHorizontal className="w-4 h-4 text-[var(--sukla-terracotta-dark)]" aria-hidden="true" />
               <span className="flex flex-col gap-0.5">
@@ -320,7 +320,7 @@ const CalculatorPanel: React.FC<CalculatorPanelProps> = ({ product, fixedCategor
         role="region"
         aria-labelledby={toggleId}
         hidden={!large && !open}
-        className={`border border-[var(--sukla-muted-border)] bg-white space-y-4 ${large ? 'p-5 sm:p-8 sm:space-y-6' : 'p-4 sm:p-5'}`}
+        className={`border border-[var(--sukla-muted-border)] bg-white space-y-2 p-3 sm:p-4`}
       >
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <span className="eyebrow text-xs text-[var(--sukla-charcoal)]">
@@ -333,7 +333,7 @@ const CalculatorPanel: React.FC<CalculatorPanelProps> = ({ product, fixedCategor
           )}
         </div>
 
-        <form noValidate onSubmit={handleCalculate} className="space-y-4">
+        <form noValidate onSubmit={handleCalculate} className="space-y-3">
           {!fixedCategory && (
             <div className="space-y-1.5">
               <label htmlFor={categoryId} className="eyebrow text-xs text-[var(--sukla-charcoal)] block">
@@ -362,7 +362,7 @@ const CalculatorPanel: React.FC<CalculatorPanelProps> = ({ product, fixedCategor
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1.5">
               <label htmlFor={`${baseId}-unit`} className="eyebrow text-xs text-[var(--sukla-charcoal)] block">
                 Unit
@@ -399,8 +399,8 @@ const CalculatorPanel: React.FC<CalculatorPanelProps> = ({ product, fixedCategor
             </div>
           </div>
 
-          <div className="space-y-4 sm:space-y-0 sm:grid sm:grid-cols-[1fr_9rem] sm:gap-4 sm:items-center">
-            <div className="space-y-3 min-w-0">{sides.map(renderSide)}</div>
+          <div className="space-y-3 sm:space-y-0 sm:grid sm:grid-cols-[1fr_9rem] sm:gap-4 sm:items-center">
+            <div className="space-y-2 min-w-0">{sides.map(renderSide)}</div>
             <SizePreview shape={input.shape} widthFt={preview.widthFt} lengthFt={preview.lengthFt} />
           </div>
 

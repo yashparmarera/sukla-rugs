@@ -73,13 +73,13 @@ export const BhadohiStorySection: React.FC = () => {
 
             <div aria-hidden="true" className="mx-auto lg:mx-0 h-px w-16 bg-[var(--sukla-terracotta)]" />
 
-            <p className="font-serif text-base italic leading-relaxed text-[var(--sukla-charcoal)]/85 md:text-2xl">
+            <p className="font-[family-name:var(--font-montserrat)] text-base leading-relaxed text-[var(--sukla-charcoal)]/85 md:text-2xl">
               Our rugs are not just manufactured. They are born on the loom, woven with patience, precision, and a deep
               respect for the raw materials.
             </p>
 
             <p className="mx-auto lg:mx-0 max-w-xl font-sans text-sm leading-relaxed text-[var(--sukla-charcoal)]/75 md:text-base">
-              In 1977, our family laid the foundation in Bhadohi, India's legendary Carpet City. Today, as a
+              In 1977, our family laid the foundation in Bhadohi, India&rsquo;s legendary Carpet City. Today, as a
               second-generation family business, we carry that vision forward through seven craft stages.
             </p>
 

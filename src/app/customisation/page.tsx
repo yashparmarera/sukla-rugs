@@ -50,37 +50,65 @@ export default function CustomisationPage() {
       <Header />
 
       <main className="flex-1">
-        {/* Intro: craft collage on the left, text on the right from md up.
-            On mobile the text comes first (it holds the page h1), then the image. */}
-        <section className="bg-[var(--sukla-ivory)] border-b border-[var(--sukla-muted-border)] py-8 md:py-12">
-          <div className="editorial-container grid grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)] lg:gap-14">
-            <div className="max-w-2xl space-y-4">
-              <h1 className="display-lg text-3xl sm:text-4xl md:text-5xl text-[var(--sukla-charcoal)]">
-                Custom Rugs, Made Just for You
+        {/* Owner-supplied craft video above the intro section, looping with its
+            audio audible. Hero-style overlay text sits at the bottom of the
+            video band, matching the home hero design language. */}
+        <section aria-labelledby="customisation-hero-heading" className="relative bg-[var(--sukla-charcoal)]">
+          <video
+            src="/images/custom-page/customrug7.mp4"
+            poster="/images/custom-page/grid1.jpg"
+            loop
+            playsInline
+            autoPlay
+            muted
+            preload="metadata"
+            disablePictureInPicture
+            aria-hidden="true"
+            tabIndex={-1}
+            className="h-[52svh] w-full object-cover md:h-[62svh]"
+          />
+
+          {/* Bottom fade — legibility on any video frame */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
+          />
+
+          {/* Overlay text — top on mobile, vertically centred on desktop */}
+          <div className="pointer-events-none absolute inset-0 z-10 flex items-center md:items-center">
+            <div className="w-full px-5 md:px-12 xl:px-16 text-center md:text-left">
+              <h1
+                id="customisation-hero-heading"
+                className="font-[family-name:var(--font-montserrat)] text-[clamp(1.2rem,2.8vw,3.2rem)] leading-[1.15] font-light uppercase tracking-normal text-white whitespace-nowrap md:whitespace-normal"
+              >
+                Your Rug, Your Vision
               </h1>
-              <h2 className="font-sans text-sm md:text-base text-[var(--sukla-taupe-text)]">
-                Create Your Dream Rug with Sukla Rugs
-              </h2>
-              <p className="font-sans text-sm md:text-base text-[var(--sukla-charcoal)]/75 leading-relaxed max-w-prose">
-                At Sukla Rugs, we believe a home should reflect the people who live in it. Every rug we customise is
-                designed with you and handcrafted by our skilled artisans in Bhadohi. Whether you arrive with a clear
-                vision or only an idea, our team will guide you through each step. The process is simple and
-                collaborative, and there are no extra charges for customisation.
+              <p className="mt-2 md:mt-3 font-sans text-xs md:text-sm text-white/75 leading-relaxed">
+                Designed with you. Handcrafted by artisans in Bhadohi.
               </p>
             </div>
+          </div>
+        </section>
 
-            {/* Compact collage: capped at 320px on mobile, 360px from lg up */}
-            <figure className="mx-auto w-full max-w-xs overflow-hidden border border-[var(--sukla-muted-border)] bg-[var(--sukla-cream)] md:order-first md:mx-0 md:max-w-[360px] md:justify-self-start">
-              <Image
-                src="/images/customisation-2.webp"
-                alt="Artisans hand-knotting, hand-shearing and hand-tufting rugs, with trays of wool colour samples"
-                width={1254}
-                height={1254}
-                priority
-                sizes="(max-width: 768px) 320px, 360px"
-                className="h-auto w-full"
-              />
-            </figure>
+        {/* Intro: editorial centred break matching the brand storytelling style. */}
+        <section className="bg-[var(--sukla-ivory)] border-b border-[var(--sukla-muted-border)] py-10 md:py-16">
+          <div className="editorial-container max-w-3xl mx-auto text-center space-y-5">
+            <span className="block text-xs uppercase tracking-[0.3em] text-[var(--sukla-terracotta)] font-sans">
+              Made to Your Measure
+            </span>
+            <h2 className="display-lg text-3xl sm:text-4xl md:text-5xl text-[var(--sukla-charcoal)] leading-tight">
+              Custom Rugs, Made Just for You
+            </h2>
+            <p className="font-[family-name:var(--font-montserrat)] text-sm md:text-base text-[var(--sukla-taupe-text)] tracking-[0.06em] uppercase">
+              Create Your Dream Rug with Sukla Rugs
+            </p>
+            <div className="w-10 h-px bg-[var(--sukla-terracotta)] mx-auto" aria-hidden="true" />
+            <p className="font-sans text-sm md:text-base text-[var(--sukla-charcoal)]/75 leading-relaxed max-w-xl mx-auto">
+              At Sukla Rugs, we believe a home should reflect the people who live in it. Every rug we customise is
+              designed with you and handcrafted by our skilled artisans in Bhadohi. Whether you arrive with a clear
+              vision or only an idea, our team will guide you through each step. The process is simple and
+              collaborative, and there are no extra charges for customisation.
+            </p>
           </div>
         </section>
 

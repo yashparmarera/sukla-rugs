@@ -20,24 +20,41 @@ export default function StoryPage() {
         <section className="relative w-full">
           <h1 className="sr-only">Contemporary Indian Luxury Rooted in Craftsmanship</h1>
           <Image
-            src="/images/aboutusbanner.webp"
+            src="/images/about%20us/about-us-sukla-1.jpg"
             alt="Sukla Rugs: Bhadohi to the World, every rug tells a story"
             width={2400}
             height={1000}
             priority
             sizes="100vw"
-            className="w-full h-auto"
+            className="w-full h-auto aspect-[3/1] object-cover"
           />
+
+          {/* Bottom-to-transparent gradient for text legibility */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"
+          />
+
+          {/* Overlay text — bottom-left, matching the brand hero style */}
+          <div className="pointer-events-none absolute inset-0 flex items-end">
+            <div className="w-full px-5 pb-6 md:px-12 md:pb-10 xl:px-16">
+              <span className="block font-[family-name:var(--font-montserrat)] text-[clamp(0.6rem,1.1vw,0.9rem)] uppercase tracking-[0.2em] text-white/70 mb-1">
+                About Us
+              </span>
+              <h1 className="font-[family-name:var(--font-montserrat)] text-[clamp(1.2rem,2.8vw,3rem)] font-light uppercase leading-[1.15] text-white">
+                Welcome to Sukla Rugs
+              </h1>
+              <p className="font-[family-name:var(--font-montserrat)] text-[clamp(0.65rem,1.2vw,1rem)] font-light text-white/80 mt-1">
+                Our Story Begins in the Carpet City
+              </p>
+            </div>
+          </div>
         </section>
 
         {/* Opening Statement */}
         <section className="pt-8 md:pt-10 pb-20 md:pb-28 editorial-container">
           {/* Welcome */}
           <div className="max-w-3xl mx-auto text-center space-y-6">
-            <span className="eyebrow text-xs text-[var(--sukla-terracotta)] block">About Us</span>
-            <h2 className="display-lg text-3xl md:text-4xl text-[var(--sukla-charcoal)]">
-              Welcome to Sukla Rugs: Our Story Begins in the Carpet City
-            </h2>
             <div className="flex items-center justify-center gap-4 pt-2" aria-hidden="true">
               <span className="h-px w-12 bg-[var(--sukla-terracotta)]/50" />
               <span className="font-serif italic text-[var(--sukla-terracotta)] text-lg">Since 1977</span>
