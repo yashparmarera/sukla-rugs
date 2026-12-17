@@ -34,7 +34,7 @@ const jost = Jost({
   weight: ["300", "400", "500"],
 });
 
-// Home hero headline only
+// Home hero headline, header/mobile-menu brand wordmark, reviews section
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
@@ -75,7 +75,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${jost.variable} ${ibarraRealNova.variable} ${inter.variable} ${montserrat.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col pt-[56px] md:pt-[92px]" suppressHydrationWarning>
         <CookieConsent />
         <CurrencyProvider displayCurrency={displayCurrency} rate={rate}>
           <WishlistProvider>{children}</WishlistProvider>

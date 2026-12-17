@@ -43,8 +43,8 @@ export default async function HomePage() {
 
   return (
     <>
-      <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)]">
-      <Header />
+      <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)] -mt-[56px] md:-mt-[92px]">
+      <Header transparent />
 
       <main className="flex-1">
         {/* Cinematic Hero */}

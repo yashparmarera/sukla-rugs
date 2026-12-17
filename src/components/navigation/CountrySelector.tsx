@@ -15,6 +15,8 @@ interface LocalizationState {
 interface CountrySelectorProps {
   /** Use the compact, full-width layout inside the mobile menu. */
   variant?: 'header' | 'menu';
+  /** When true the trigger text renders white (for use over a dark hero image). */
+  inverted?: boolean;
 }
 
 /** Lower-case and strip accents so "turkiye" finds "Türkiye" and "cote" finds "Côte d'Ivoire". */
@@ -68,7 +70,7 @@ function searchCountries(
     .map((match) => match.country);
 }
 
-export const CountrySelector: React.FC<CountrySelectorProps> = ({ variant = 'header' }) => {
+export const CountrySelector: React.FC<CountrySelectorProps> = ({ variant = 'header', inverted = false }) => {
   const router = useRouter();
   const [state, setState] = useState<LocalizationState | null>(null);
   const [open, setOpen] = useState(false);
@@ -196,10 +198,12 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({ variant = 'hea
         aria-expanded={open}
         aria-controls={listId}
         aria-label={`${variant === 'menu' ? current.name : current.isoCode} ${variant === 'menu' ? '|' : '·'} ${currentDisplayCurrency}. Country and currency: ${current.name}. Change country`}
-        className={`inline-flex items-center gap-1.5 font-sans text-xs text-[var(--sukla-charcoal)] hover:text-[var(--sukla-terracotta)] transition-colors ${
+        className={`inline-flex items-center gap-1.5 font-sans text-xs transition-colors ${
           variant === 'menu'
-            ? 'w-full justify-between px-0 py-2 text-base font-light'
-            : 'p-1.5'
+            ? 'w-full justify-between px-0 py-2 text-base font-light text-[var(--sukla-charcoal)] hover:text-[var(--sukla-terracotta)]'
+            : inverted
+            ? 'p-1.5 text-white hover:text-white/70'
+            : 'p-1.5 text-[var(--sukla-charcoal)] hover:text-[var(--sukla-terracotta)]'
         }`}
       >
         <span className="inline-flex items-center gap-1.5">

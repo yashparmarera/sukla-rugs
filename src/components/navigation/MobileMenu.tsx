@@ -101,7 +101,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ onClose, onOpenCart, car
             unoptimized
             className="h-8 w-8 object-contain"
           />
-          <span className="whitespace-nowrap font-display text-sm font-medium uppercase tracking-[0.2em]">
+          <span className="whitespace-nowrap font-[family-name:var(--font-montserrat)] text-sm font-medium uppercase tracking-[0.2em]">
             SUKLA RUGS
           </span>
         </Link>

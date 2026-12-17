@@ -547,3 +547,11 @@
     animation: cookie-consent-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
+
+/* Transparent/overlay header: mega-menu chevron buttons inherit white in overlay mode */
+nav[data-inverted="true"] button {
+  color: rgba(255, 255, 255, 0.85);
+}
+nav[data-inverted="true"] button:hover {
+  color: #ffffff;
+}

@@ -77,7 +77,7 @@ export const Hero: React.FC = () => {
 
   return (
     <section
-      className="relative w-full min-h-[78svh] md:min-h-[85vh] overflow-hidden bg-[var(--sukla-charcoal)]"
+      className="relative w-full min-h-[100svh] overflow-hidden bg-[var(--sukla-charcoal)]"
       aria-roledescription="carousel"
       aria-label="Sukla Rugs featured interiors"
     >
@@ -117,7 +117,7 @@ export const Hero: React.FC = () => {
       {/* Text, button and controls: one stack, so the button and the slideshow
           controls stay in the same place on every slide. */}
       <div className="pointer-events-none absolute inset-0 z-10 flex items-end md:items-center">
-        <div className="w-full px-5 pb-10 pt-24 md:px-0 md:pb-0 md:pl-[3.2vw] md:pt-0">
+        <div className="w-full px-5 pb-10 pt-28 md:px-0 md:pb-0 md:pl-12 xl:pl-16 md:pt-24">
           <div className="max-w-xl md:max-w-none">
             {/* All slide texts share one grid cell; the cell is as tall as the
                 longest (two-line) headline and shorter ones sit at its bottom. */}
