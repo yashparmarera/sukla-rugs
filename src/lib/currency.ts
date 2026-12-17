@@ -118,8 +118,8 @@ export function formatDisplayMoney(
     const text = new Intl.NumberFormat(locale, {
       style: 'currency',
       currency: displayCurrency,
-      // Whole units read as an estimate; very small amounts keep decimals.
-      maximumFractionDigits: converted >= 100 ? 0 : 2,
+      // Whole units only (owner request): estimates never render decimals.
+      maximumFractionDigits: 0,
       minimumFractionDigits: 0
     }).format(converted);
     // No "≈" prefix (owner request). `approximate` still drives the

@@ -22,7 +22,7 @@ export function formatMoney(amount: string | number, currencyCode: string = 'USD
       maximumFractionDigits: fractionDigits ?? 2
     }).format(value);
   } catch {
-    // Unknown currency code: fall back to a plain, honest representation.
-    return `${currencyCode} ${value.toFixed(2)}`;
+    // Unknown currency code: fall back to a plain, honest whole-unit amount.
+    return `${currencyCode} ${Math.round(value)}`;
   }
 }

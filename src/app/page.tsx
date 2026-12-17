@@ -9,7 +9,7 @@ import { FindYourRug } from '@/components/editorial/FindYourRug';
 import { BehindTheScenes } from '@/components/editorial/BehindTheScenes';
 import { getFindYourRugGroups } from '@/lib/find-your-rug';
 import { CustomiseRugSection } from '@/components/editorial/CustomiseRugSection';
-import { ProductCard } from '@/components/product/ProductCard';
+import { ProductCarousel } from '@/components/product/ProductCarousel';
 import { BhadohiStorySection } from '@/components/craft/BhadohiStorySection';
 import { DesignConsultationBanner } from '@/components/services/DesignConsultationBanner';
 import { ReviewsSection } from '@/components/editorial/ReviewsSection';
@@ -79,9 +79,7 @@ export default async function HomePage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-x-5 md:gap-y-8 lg:grid-cols-4">
-              {signatureProducts.map((product) => (<ProductCard key={product.id} product={product} />))}
-            </div>
+            <ProductCarousel products={signatureProducts} />
             <div className="mt-10 flex justify-center md:hidden">
               <Button href="/shop" variant="outline" size="sm">View All Handcrafted Rugs</Button>
             </div>

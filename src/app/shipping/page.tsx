@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function ShippingFaqPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)]">
+    <div className="flex flex-col min-h-screen bg-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildFaqJsonLd(SHIPPING_FAQ)) }}

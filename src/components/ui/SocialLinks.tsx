@@ -19,7 +19,7 @@ const HOVER: Record<SocialId, string> = {
 
 export function SocialLinks({ className = '' }: { className?: string }) {
   return (
-    <ul className={`flex items-center gap-3 ${className}`}>
+    <ul className={`flex items-center gap-2 md:gap-3 ${className}`}>
       {SOCIAL_LINKS.map((s) => (
         <li key={s.id}>
           <a

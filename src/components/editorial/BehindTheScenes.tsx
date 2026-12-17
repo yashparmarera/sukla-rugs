@@ -150,8 +150,10 @@ export const BehindTheScenes: React.FC = () => {
           >
             {isPaused ? <Play aria-hidden="true" className="h-4 w-4" /> : <Pause aria-hidden="true" className="h-4 w-4" />}
           </button>
-          {/* Selector list */}
-          <div className="relative z-30 w-full min-h-[360px] overflow-hidden bg-[var(--sukla-charcoal)] px-6 sm:px-10 lg:min-h-[560px] lg:w-[42%] lg:px-12">
+          {/* Selector list. Phone-only hide (owner request): below lg the active
+              card's caption chip carries the same labels, so the charcoal chip
+              rail is desktop/tablet-only. */}
+          <div className="relative z-30 hidden w-full min-h-[360px] overflow-hidden bg-[var(--sukla-charcoal)] px-6 sm:px-10 lg:block lg:min-h-[560px] lg:w-[42%] lg:px-12">
             <div className="pointer-events-none absolute inset-x-0 top-0 z-40 h-16 bg-gradient-to-b from-[var(--sukla-charcoal)] via-[var(--sukla-charcoal)]/80 to-transparent" />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 h-16 bg-gradient-to-t from-[var(--sukla-charcoal)] via-[var(--sukla-charcoal)]/80 to-transparent" />
 

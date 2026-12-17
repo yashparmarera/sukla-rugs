@@ -98,7 +98,10 @@ export const FindYourRug: React.FC<FindYourRugProps> = ({ groups }) => {
           >
             <ul className="flex flex-wrap justify-center gap-x-6 gap-y-10">
               {group.tiles.map((tile) => (
-                <li key={tile.href} className={basisClass(group.tiles.length)}>
+                <li
+                  key={tile.href}
+                  className={`${basisClass(group.tiles.length)} ${tile.hideBelowMd ? 'hidden md:block' : ''}`}
+                >
                   <Link
                     href={tile.href}
                     aria-label={`Shop ${tile.label} rugs`}

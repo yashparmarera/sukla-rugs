@@ -48,8 +48,8 @@ const LINK = `transition-colors hover:text-[var(--sukla-terracotta)] ${FOCUS}`;
 function LinkColumn({ heading, links, label }: { heading: string; links: FooterLink[]; label: string }) {
   return (
     <nav aria-label={label}>
-      <h2 className="eyebrow mb-3 text-[11px] font-bold text-[var(--sukla-charcoal)]">{heading}</h2>
-      <ul className="space-y-2 text-sm text-[var(--sukla-charcoal)]/75">
+      <h2 className="eyebrow mb-2 text-[11px] font-bold text-[var(--sukla-charcoal)] md:mb-3">{heading}</h2>
+      <ul className="space-y-1 text-sm text-[var(--sukla-charcoal)]/75 md:space-y-2">
         {links.map((link) => (
           <li key={link.href}>
             <Link href={link.href} className={LINK}>
@@ -65,9 +65,11 @@ function LinkColumn({ heading, links, label }: { heading: string; links: FooterL
 export const Footer: React.FC = () => {
   return (
     <footer className="border-t border-[var(--sukla-muted-border)] bg-[var(--sukla-cream)] font-sans text-[var(--sukla-charcoal)]">
-      <div className="editorial-container pt-10 pb-6 md:pt-12">
-        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-          <div className="space-y-4">
+      {/* Mobile: compact rhythm (owner request); every md:/lg: value below is
+          the previous desktop/tablet spacing, unchanged. */}
+      <div className="editorial-container pt-6 pb-4 md:pt-12 md:pb-6">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-10">
+          <div className="space-y-3 md:space-y-4">
             <Link href="/" className={`inline-flex items-center gap-3 ${FOCUS}`}>
               <Image
                 src="/images/visual-mark/visualmark.png"
@@ -95,8 +97,8 @@ export const Footer: React.FC = () => {
           <LinkColumn heading="About & Support" label="Footer about and support" links={SUPPORT_LINKS} />
 
           <div>
-            <h2 className="eyebrow mb-3 text-[11px] font-bold text-[var(--sukla-charcoal)]">Contact Us</h2>
-            <address className="space-y-2 text-sm not-italic text-[var(--sukla-charcoal)]/75">
+            <h2 className="eyebrow mb-2 text-[11px] font-bold text-[var(--sukla-charcoal)] md:mb-3">Contact Us</h2>
+            <address className="space-y-1 text-sm not-italic text-[var(--sukla-charcoal)]/75 md:space-y-2">
               <p>{MAILING_ADDRESS}</p>
               <p>
                 <a href={EMAIL_HREF} className={LINK}>
@@ -109,13 +111,13 @@ export const Footer: React.FC = () => {
                 </a>
               </p>
             </address>
-            <PaymentLogos className="mt-5 border-t border-[var(--sukla-muted-border)] pt-4 md:justify-end" />
+            <PaymentLogos className="mt-4 border-t border-[var(--sukla-muted-border)] pt-3 md:mt-5 md:justify-end md:pt-4" />
           </div>
         </div>
 
         <nav
           aria-label="Popular searches"
-          className="mt-8 border-t border-[var(--sukla-muted-border)] pt-5 text-xs leading-7 text-[var(--sukla-charcoal)]/75"
+          className="mt-5 border-t border-[var(--sukla-muted-border)] pt-3 text-xs leading-6 text-[var(--sukla-charcoal)]/75 md:mt-8 md:pt-5 md:leading-7"
         >
           <h2 className="eyebrow mr-2 inline text-[11px] font-bold text-[var(--sukla-charcoal)]">Popular Searches</h2>
           <ul className="inline">
@@ -134,7 +136,7 @@ export const Footer: React.FC = () => {
           </ul>
         </nav>
 
-        <div className="mt-4 flex flex-col gap-3 border-t border-[var(--sukla-muted-border)] pt-4 text-[11px] text-[var(--sukla-charcoal)]/65 md:flex-row md:items-center md:justify-between">
+        <div className="mt-3 flex flex-col gap-2 border-t border-[var(--sukla-muted-border)] pt-3 text-[11px] text-[var(--sukla-charcoal)]/65 md:mt-4 md:gap-3 md:flex-row md:items-center md:justify-between md:pt-4">
           <p>
             <span className="nums">&copy; {new Date().getFullYear()}</span> SUKLA RUGS. All rights reserved.
           </p>

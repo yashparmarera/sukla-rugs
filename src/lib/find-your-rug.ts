@@ -21,6 +21,11 @@ export interface FindYourRugTile {
   label: string;
   href: string;
   image?: { url: string; width?: number; height?: number };
+  /**
+   * Phone-only hide (owner request): the Solid tile crowds the 2-column mobile
+   * row, so it is hidden below md and still shown on tablet/desktop.
+   */
+  hideBelowMd?: boolean;
 }
 
 export interface FindYourRugGroup {
@@ -78,7 +83,9 @@ export function buildFindYourRugGroups(products: Product[]): FindYourRugGroup[] 
     heading,
     tiles: menuItems(id).map(({ label, href, param, value }) => {
       const cover = COVER_IMAGES[`${param}:${value}`];
-      if (cover) return { label, href, image: { url: cover } };
+      // "Solid" only, by its stable filter value (the label can be renamed).
+      const hideBelowMd = param === 'style' && value === 'minimalist';
+      if (cover) return { label, href, image: { url: cover }, hideBelowMd };
       const match = applyShopFilters(products, { [param]: value }).find((product) =>
         isShopifyImage(product.featuredImage?.url)
       );
@@ -86,6 +93,7 @@ export function buildFindYourRugGroups(products: Product[]): FindYourRugGroup[] 
       return {
         label,
         href,
+        hideBelowMd,
         image:
           featured && isShopifyImage(featured.url)
             ? { url: featured.url, width: featured.width, height: featured.height }
@@ -107,7 +115,9 @@ export async function getFindYourRugGroups(country?: string): Promise<FindYourRu
       heading,
       tiles: menuItems(id).map(({ label, href, param, value }) => {
         const cover = COVER_IMAGES[`${param}:${value}`];
-        return cover ? { label, href, image: { url: cover } } : { label, href };
+        return cover
+          ? { label, href, image: { url: cover }, hideBelowMd: param === 'style' && value === 'minimalist' }
+          : { label, href, hideBelowMd: param === 'style' && value === 'minimalist' };
       })
     }));
   }
