@@ -33,7 +33,7 @@ export const ABOUT_MENU: readonly AboutMenuItem[] = [
   {
     label: 'Our Story',
     href: '/story',
-    imageSrc: aboutImage('our story.webp'),
+    imageSrc: aboutImage('aboutus-thumb.jpeg'),
     width: 2000,
     height: 2000
   },
