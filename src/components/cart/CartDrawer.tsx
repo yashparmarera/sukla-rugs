@@ -114,7 +114,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
       />
 
       <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
-        <div className="w-screen max-w-md bg-[var(--sukla-ivory)] text-[var(--sukla-charcoal)] shadow-2xl flex flex-col justify-between">
+        <div className="w-screen max-w-md bg-white text-[var(--sukla-charcoal)] shadow-2xl flex flex-col justify-between">
           
           {/* Drawer Header */}
           <div className="p-6 border-b border-[var(--sukla-muted-border)] flex items-center justify-between">
@@ -136,7 +136,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
 
           {/* Free Shipping Incentive (USD only, see showShippingThreshold) */}
           {showShippingThreshold && (
-            <div className="bg-[var(--sukla-cream)] px-6 py-3 border-b border-[var(--sukla-muted-border)]">
+            <div className="bg-white px-6 py-3 border-b border-[var(--sukla-muted-border)]">
               <div className="flex items-center justify-between text-xs font-sans mb-1.5">
                 <span className="flex items-center gap-1.5 text-[var(--sukla-charcoal)] font-medium">
                   <Truck className="w-4 h-4 text-[var(--sukla-terracotta)]" />
@@ -178,7 +178,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
               cart.lines.map((line) => (
                 <div key={line.id} className="flex gap-4 pb-6 border-b border-[var(--sukla-muted-border)]">
                   {/* Thumbnail */}
-                  <div className="relative w-20 h-24 bg-[var(--sukla-cream)] shrink-0 overflow-hidden border border-[var(--sukla-muted-border)]">
+                  <div className="relative w-20 h-24 bg-white shrink-0 overflow-hidden border border-[var(--sukla-muted-border)]">
                     {line.merchandise.product.featuredImage ? (
                       <Image
                         src={line.merchandise.product.featuredImage.url}
@@ -230,7 +230,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
 
                     <div className="flex justify-between items-center mt-3">
                       {/* Qty Selector */}
-                      <div className="flex items-center border border-[var(--sukla-muted-border)] bg-[var(--sukla-cream)]">
+                      <div className="flex items-center border border-[var(--sukla-muted-border)] bg-white">
                         <button
                           onClick={() => handleUpdateQty(line.id, line.quantity, -1)}
                           className="px-3 py-2.5 text-[var(--sukla-charcoal)] hover:bg-[var(--sukla-sand)] transition-colors"
@@ -265,7 +265,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
 
           {/* Drawer Footer */}
           {cart && cart.lines.length > 0 && (
-            <div className="p-6 border-t border-[var(--sukla-muted-border)] bg-[var(--sukla-cream)]/80 space-y-4">
+            <div className="p-6 border-t border-[var(--sukla-muted-border)] bg-white/80 space-y-4">
               <div className="space-y-1.5">
                 <div className="flex justify-between text-xs font-sans text-[var(--sukla-taupe-text)]">
                   <span>Subtotal</span>

@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function StoryPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)]">
+    <div className="flex flex-col min-h-screen bg-white">
       <Header />
 
       <main className="flex-1">
@@ -104,7 +104,7 @@ export default function StoryPage() {
         </section>
 
         {/* Our Heritage */}
-        <section className="py-16 bg-[var(--sukla-cream)] border-y border-[var(--sukla-muted-border)]">
+        <section className="py-16 bg-white border-y border-[var(--sukla-muted-border)]">
           <div className="editorial-container max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div className="space-y-4">
               <span className="eyebrow text-xs text-[var(--sukla-terracotta)] block">Our Heritage</span>
@@ -169,7 +169,7 @@ export default function StoryPage() {
         </section>
 
         {/* Our Promise */}
-        <section className="py-20 md:py-24 bg-[var(--sukla-cream)] border-t border-[var(--sukla-muted-border)]">
+        <section className="py-20 md:py-24 bg-white border-t border-[var(--sukla-muted-border)]">
           <div className="editorial-container max-w-3xl mx-auto text-center space-y-6">
             <KnotGlyph size="md" className="text-[var(--sukla-terracotta)]" />
             <span className="eyebrow text-xs text-[var(--sukla-terracotta)] block">Our Promise</span>

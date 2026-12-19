@@ -11,7 +11,7 @@ const trackClass =
   '-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sukla-charcoal)] motion-reduce:scroll-auto';
 
 const arrowClass =
-  'flex h-10 w-10 items-center justify-center rounded-full border border-[var(--sukla-muted-border)] bg-[var(--sukla-ivory)] text-[var(--sukla-charcoal)] transition-colors hover:border-[var(--sukla-charcoal)] disabled:opacity-40 disabled:hover:border-[var(--sukla-muted-border)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sukla-charcoal)]';
+  'flex h-10 w-10 items-center justify-center rounded-full border border-[var(--sukla-muted-border)] bg-white text-[var(--sukla-charcoal)] transition-colors hover:border-[var(--sukla-charcoal)] disabled:opacity-40 disabled:hover:border-[var(--sukla-muted-border)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sukla-charcoal)]';
 
 /**
  * Reviews track. Desktop (md and up): a plain 3-column grid, no controls.

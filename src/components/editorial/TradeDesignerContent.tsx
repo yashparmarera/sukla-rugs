@@ -74,13 +74,13 @@ export function TradeDesignerContent({ headingAs = 'h1', showApplication = true 
                   placeholder="Design Firm / Studio Name *"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  className="bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none"
+                  className="bg-white border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none"
                 />
                 <input
                   type="text"
                   required
                   placeholder="Reseller ID / Tax ID *"
-                  className="bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none"
+                  className="bg-white border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -88,12 +88,12 @@ export function TradeDesignerContent({ headingAs = 'h1', showApplication = true 
                   type="email"
                   required
                   placeholder="Professional Email *"
-                  className="bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none"
+                  className="bg-white border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none"
                 />
                 <input
                   type="tel"
                   placeholder="Direct Phone Number"
-                  className="bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none"
+                  className="bg-white border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none"
                 />
               </div>
               <Button type="submit" variant="primary" fullWidth size="lg">

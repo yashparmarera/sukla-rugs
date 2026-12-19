@@ -88,7 +88,7 @@ export const BhadohiStorySection: React.FC = () => {
               {PROCESS_STEPS.map((step) => (
                 <li
                   key={step}
-                  className="border border-[var(--sukla-muted-border)] bg-[var(--sukla-cream)] px-3 py-1.5 font-sans text-[11px] uppercase tracking-[0.14em] text-[var(--sukla-charcoal)]"
+                  className="border border-[var(--sukla-muted-border)] bg-white px-3 py-1.5 font-sans text-[11px] uppercase tracking-[0.14em] text-[var(--sukla-charcoal)]"
                 >
                   {step}
                 </li>

@@ -15,7 +15,7 @@ export default function JournalPage() {
   const gridCols = rest.length <= 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3';
 
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)]">
+    <div className="flex flex-col min-h-screen bg-white">
       <Header />
 
       <main className="flex-1">

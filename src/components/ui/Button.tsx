@@ -29,7 +29,7 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantClasses = {
     primary: 'bg-[var(--sukla-charcoal)] text-[var(--sukla-ivory)] hover:bg-[var(--sukla-terracotta)] hover:text-white',
-    secondary: 'bg-[var(--sukla-ivory)] text-[var(--sukla-charcoal)] border border-[var(--sukla-charcoal)] hover:bg-[var(--sukla-charcoal)] hover:text-[var(--sukla-ivory)]',
+    secondary: 'bg-white text-[var(--sukla-charcoal)] border border-[var(--sukla-charcoal)] hover:bg-[var(--sukla-charcoal)] hover:text-[var(--sukla-ivory)]',
     outline: 'border border-[var(--sukla-muted-border)] text-[var(--sukla-charcoal)] hover:border-[var(--sukla-charcoal)] hover:bg-[var(--sukla-charcoal)] hover:text-[var(--sukla-ivory)]',
     ghost: 'text-[var(--sukla-charcoal)] hover:text-[var(--sukla-terracotta)] hover-underline-animation p-0 bg-transparent',
     terracotta: 'bg-[var(--sukla-terracotta)] text-white hover:bg-[var(--sukla-terracotta-dark)]'

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function TradePage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)]">
+    <div className="flex flex-col min-h-screen bg-white">
       <Header />
 
       <main className="flex-1 py-16 md:py-24">

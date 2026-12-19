@@ -117,7 +117,7 @@ export default function RugSizeGuidePage() {
   const leadTime = CUSTOM_RUG_PRICING['hand-knotted'].leadTime;
 
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)]">
+    <div className="flex flex-col min-h-screen bg-white">
       <Header />
 
       <main className="flex-1 py-16 md:py-24">
@@ -181,7 +181,7 @@ export default function RugSizeGuidePage() {
             </div>
           </section>
 
-          <section aria-labelledby="size-chart-heading" className="space-y-8 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] p-6 sm:p-10 shadow-subtle">
+          <section aria-labelledby="size-chart-heading" className="space-y-8 bg-white border border-[var(--sukla-muted-border)] p-6 sm:p-10 shadow-subtle">
             <div className="text-center space-y-2 max-w-2xl mx-auto">
               <span className="text-xs uppercase tracking-[0.25em] text-[var(--sukla-taupe-text)] font-sans block">
                 Reference Chart
@@ -196,7 +196,7 @@ export default function RugSizeGuidePage() {
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[36rem] border-collapse bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)]">
+              <table className="w-full min-w-[36rem] border-collapse bg-white border border-[var(--sukla-muted-border)]">
                 <caption className="sr-only">
                   Standard Sukla rug sizes with centimetre equivalents, area, and the rooms each size suits
                 </caption>
@@ -250,7 +250,7 @@ export default function RugSizeGuidePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {COMMON_MISTAKES.map((mistake) => (
-                <div key={mistake.title} className="p-6 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] space-y-3">
+                <div key={mistake.title} className="p-6 bg-white border border-[var(--sukla-muted-border)] space-y-3">
                   <mistake.icon className="w-6 h-6 text-[var(--sukla-terracotta)]" aria-hidden="true" />
                   <h3 className="heading text-base text-[var(--sukla-charcoal)]">{mistake.title}</h3>
                   <p className="text-xs font-sans text-[var(--sukla-charcoal)]/80 leading-relaxed">{mistake.body}</p>

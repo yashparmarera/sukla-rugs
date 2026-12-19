@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function RugCareGuidePage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)]">
+    <div className="flex flex-col min-h-screen bg-white">
       <Header />
 
       <main className="flex-1 py-16 md:py-24">
@@ -31,7 +31,7 @@ export default function RugCareGuidePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="p-8 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] space-y-4">
+            <div className="p-8 bg-white border border-[var(--sukla-muted-border)] space-y-4">
               <ShieldAlert className="w-8 h-8 text-[var(--sukla-terracotta)]" />
               <h3 className="heading text-lg">Emergency Spill Protocol</h3>
               <p className="text-xs font-sans text-[var(--sukla-charcoal)]/80 leading-relaxed">
@@ -41,7 +41,7 @@ export default function RugCareGuidePage() {
               </p>
             </div>
 
-            <div className="p-8 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] space-y-4">
+            <div className="p-8 bg-white border border-[var(--sukla-muted-border)] space-y-4">
               <Sparkles className="w-8 h-8 text-amber-700" />
               <h3 className="heading text-lg">Vacuuming Guidelines</h3>
               <p className="text-xs font-sans text-[var(--sukla-charcoal)]/80 leading-relaxed">
@@ -49,7 +49,7 @@ export default function RugCareGuidePage() {
               </p>
             </div>
 
-            <div className="p-8 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] space-y-4">
+            <div className="p-8 bg-white border border-[var(--sukla-muted-border)] space-y-4">
               <RefreshCw className="w-8 h-8 text-emerald-700" />
               <h3 className="heading text-lg">Rotation &amp; Wear Distribution</h3>
               <p className="text-xs font-sans text-[var(--sukla-charcoal)]/80 leading-relaxed">
@@ -57,7 +57,7 @@ export default function RugCareGuidePage() {
               </p>
             </div>
 
-            <div className="p-8 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] space-y-4">
+            <div className="p-8 bg-white border border-[var(--sukla-muted-border)] space-y-4">
               <Sun className="w-8 h-8 text-blue-700" />
               <h3 className="heading text-lg">Shedding &amp; Initial Break-In</h3>
               <p className="text-xs font-sans text-[var(--sukla-charcoal)]/80 leading-relaxed">

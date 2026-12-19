@@ -259,7 +259,7 @@ export const RoomPlacementTabs: React.FC = () => {
         id="room-tab-panel"
         role="tabpanel"
         aria-labelledby={`room-tab-${activeTab}`}
-        className="space-y-8 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] p-6 sm:p-10 md:p-12 shadow-subtle"
+        className="space-y-8 bg-white border border-[var(--sukla-muted-border)] p-6 sm:p-10 md:p-12 shadow-subtle"
       >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 items-start">
           <div className="relative aspect-[3/4] md:aspect-[4/5] w-full overflow-hidden bg-[var(--sukla-sand)]">
@@ -285,7 +285,7 @@ export const RoomPlacementTabs: React.FC = () => {
               {activeGuide.rule}
             </p>
 
-            <div className="bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] p-4 sm:p-6">
+            <div className="bg-white border border-[var(--sukla-muted-border)] p-4 sm:p-6">
               <RoomDiagram room={activeTab} label={`Plan-view placement diagram for the ${activeGuide.title}`} />
             </div>
           </div>
@@ -293,7 +293,7 @@ export const RoomPlacementTabs: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
           {activeGuide.options.map((opt) => (
-            <div key={opt.size} className="p-6 bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] space-y-3">
+            <div key={opt.size} className="p-6 bg-white border border-[var(--sukla-muted-border)] space-y-3">
               <span className="nums block text-xl font-semibold text-[var(--sukla-charcoal)]">{opt.size}</span>
               <span className="block text-xs uppercase tracking-wider text-[var(--sukla-terracotta)] font-sans font-semibold">
                 {opt.rule}

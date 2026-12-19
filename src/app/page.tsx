@@ -43,7 +43,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)] -mt-[56px] md:-mt-[92px]">
+      <div className="flex flex-col min-h-screen bg-white -mt-[56px] md:-mt-[92px]">
       <Header transparent />
 
       <main className="flex-1">

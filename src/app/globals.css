@@ -1,5 +1,10 @@
 @import "../styles/tokens.css";
-@import "tailwindcss";
+/* Scan only the application source for candidate classes. Automatic source
+   detection also walks gitignored folders (.worktrees, .agents, recovery
+   copies) and markdown prose, which once turned a pipe-bearing regex-style
+   token in a notes file into an invalid generated CSS selector. */
+@import "tailwindcss" source(none);
+@source "../";
 
 @layer base {
   *, ::before, ::after {
@@ -9,7 +14,7 @@
 
   html {
     scroll-behavior: smooth;
-    background-color: var(--sukla-ivory);
+    background-color: #ffffff;
     color: var(--sukla-charcoal);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -17,7 +22,7 @@
   }
 
   body {
-    background-color: var(--sukla-ivory);
+    background-color: #ffffff;
     color: var(--sukla-charcoal);
     overflow-x: hidden;
     min-height: 100vh;
@@ -106,7 +111,7 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--sukla-ivory);
+    background: #ffffff;
   }
   ::-webkit-scrollbar-thumb {
     background: var(--sukla-taupe);

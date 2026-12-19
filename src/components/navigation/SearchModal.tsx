@@ -246,7 +246,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
           id={optionId(index)}
           aria-selected={isSelected}
           onClick={() => goToSuggestion(suggestion, trimmedQuery)}
-          className={`flex items-center gap-4 p-3 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] hover:border-[var(--sukla-charcoal)] hover:text-[var(--sukla-terracotta)] transition-colors group ${
+          className={`flex items-center gap-4 p-3 bg-white border border-[var(--sukla-muted-border)] hover:border-[var(--sukla-charcoal)] hover:text-[var(--sukla-terracotta)] transition-colors group ${
             isSelected ? 'border-[var(--sukla-charcoal)]' : ''
           }`}
         >
@@ -286,7 +286,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
           aria-selected={isSelected}
           onClick={() => goToSuggestion(suggestion, trimmedQuery)}
           className={`flex items-center justify-between gap-3 px-4 py-2.5 text-left text-xs font-sans transition-colors hover:bg-[var(--sukla-sand)] hover:text-[var(--sukla-terracotta)] ${
-            isSelected ? 'bg-[var(--sukla-cream)] font-semibold text-[var(--sukla-charcoal)]' : 'text-[var(--sukla-charcoal)]'
+            isSelected ? 'bg-white font-semibold text-[var(--sukla-charcoal)]' : 'text-[var(--sukla-charcoal)]'
           }`}
         >
           <span className="truncate">{suggestion.title}</span>
@@ -304,7 +304,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
         <div
           ref={panelRef}
           onKeyDown={handlePanelKeyDown}
-          className="relative w-full max-w-3xl bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] shadow-2xl p-6 md:p-8"
+          className="relative w-full max-w-3xl bg-white border border-[var(--sukla-muted-border)] shadow-2xl p-6 md:p-8"
         >
           {/* Header */}
           <div className="flex items-center justify-between pb-4 border-b border-[var(--sukla-muted-border)]">
@@ -337,7 +337,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
               aria-autocomplete="list"
               aria-activedescendant={activeIndex !== null ? optionId(activeIndex) : undefined}
               aria-label="Search rugs"
-              className="w-full bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] pl-11 pr-4 py-3.5 text-sm font-sans text-[var(--sukla-charcoal)] placeholder:text-[var(--sukla-taupe-text)] focus:outline-none focus:border-[var(--sukla-charcoal)]"
+              className="w-full bg-white border border-[var(--sukla-muted-border)] pl-11 pr-4 py-3.5 text-sm font-sans text-[var(--sukla-charcoal)] placeholder:text-[var(--sukla-taupe-text)] focus:outline-none focus:border-[var(--sukla-charcoal)]"
             />
             {query && (
               <button
@@ -368,7 +368,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                         key={term}
                         type="button"
                         onClick={() => setTerm(term)}
-                        className="px-3.5 py-1.5 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] text-xs font-sans text-[var(--sukla-charcoal)] hover:border-[var(--sukla-charcoal)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sukla-charcoal)]"
+                        className="px-3.5 py-1.5 bg-white border border-[var(--sukla-muted-border)] text-xs font-sans text-[var(--sukla-charcoal)] hover:border-[var(--sukla-charcoal)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sukla-charcoal)]"
                       >
                         {term}
                       </button>
@@ -387,7 +387,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
                       key={term}
                       type="button"
                       onClick={() => setTerm(term)}
-                      className="px-3.5 py-1.5 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] text-xs font-sans text-[var(--sukla-charcoal)] hover:border-[var(--sukla-charcoal)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sukla-charcoal)]"
+                      className="px-3.5 py-1.5 bg-white border border-[var(--sukla-muted-border)] text-xs font-sans text-[var(--sukla-charcoal)] hover:border-[var(--sukla-charcoal)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sukla-charcoal)]"
                     >
                       {term}
                     </button>
@@ -426,7 +426,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
           {trimmedQuery && status === 'loading' && (
             <ul className="space-y-3" aria-busy="true">
               {[0, 1, 2].map((row) => (
-                <li key={row} className="flex items-center gap-4 p-3 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)]">
+                <li key={row} className="flex items-center gap-4 p-3 bg-white border border-[var(--sukla-muted-border)]">
                   <span className="w-14 h-16 shrink-0 bg-[var(--sukla-sand)] animate-pulse" />
                   <span className="flex-1 space-y-2">
                     <span className="block h-3 w-2/3 bg-[var(--sukla-sand)] animate-pulse" />

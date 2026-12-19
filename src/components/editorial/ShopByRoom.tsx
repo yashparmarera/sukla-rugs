@@ -23,7 +23,7 @@ const ROOMS = [
 
 export const ShopByRoom: React.FC = () => {
   return (
-    <section className="py-12 md:py-20 bg-[var(--sukla-cream)] border-y border-[var(--sukla-muted-border)]">
+    <section className="py-12 md:py-20 bg-white border-y border-[var(--sukla-muted-border)]">
       <div className="editorial-container">
         
         <div className="flex flex-col items-center text-center mb-10 md:mb-12">
@@ -41,7 +41,7 @@ export const ShopByRoom: React.FC = () => {
             <Link
               key={room.title}
               href="/shop"
-              className="group relative flex flex-col overflow-hidden md:bg-[var(--sukla-ivory)] md:border md:border-[var(--sukla-muted-border)]"
+              className="group relative flex flex-col overflow-hidden md:bg-white md:border md:border-[var(--sukla-muted-border)]"
             >
               <div className="relative aspect-[3/4] md:aspect-[4/5] w-full overflow-hidden bg-[var(--sukla-sand)]">
                 <Image

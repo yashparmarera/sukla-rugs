@@ -14,7 +14,7 @@ export const StatBadge: React.FC<StatBadgeProps> = ({
   className = ''
 }) => {
   return (
-    <div className={`p-6 border border-[var(--sukla-muted-border)] text-center bg-[var(--sukla-cream)]/50 backdrop-blur-xs transition-all duration-300 hover:border-[var(--sukla-taupe)] ${className}`}>
+    <div className={`p-6 border border-[var(--sukla-muted-border)] text-center bg-white/50 backdrop-blur-xs transition-all duration-300 hover:border-[var(--sukla-taupe)] ${className}`}>
       <span className="block text-xs uppercase tracking-widest text-[var(--sukla-taupe-text)] font-sans mb-2">
         {label}
       </span>

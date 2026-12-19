@@ -38,7 +38,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
   const products = await getProducts({ collection: collection.handle, country });
 
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)]">
+    <div className="flex flex-col min-h-screen bg-white">
       <Header />
 
       <main className="flex-1">

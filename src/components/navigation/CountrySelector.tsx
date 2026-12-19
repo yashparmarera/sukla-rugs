@@ -222,7 +222,7 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({ variant = 'hea
 
       {open && (
         <div
-          className={`absolute z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] shadow-xl ${
+          className={`absolute z-50 mt-2 w-72 max-w-[calc(100vw-2rem)] bg-white border border-[var(--sukla-muted-border)] shadow-xl ${
             variant === 'menu' ? 'left-0' : 'right-0'
           }`}
         >
@@ -287,7 +287,7 @@ export const CountrySelector: React.FC<CountrySelectorProps> = ({ variant = 'hea
                     disabled={isSaving}
                     onClick={() => chooseCountry(country.isoCode)}
                     className={`w-full flex items-center justify-between gap-3 px-4 py-2 text-left text-xs font-sans transition-colors hover:bg-[var(--sukla-sand)] disabled:opacity-60 ${
-                      isSelected ? 'bg-[var(--sukla-cream)] font-semibold' : ''
+                      isSelected ? 'bg-white font-semibold' : ''
                     }`}
                   >
                     <span className="truncate">{country.name}</span>

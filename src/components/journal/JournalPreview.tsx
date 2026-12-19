@@ -8,7 +8,7 @@ export const JournalPreview: React.FC = () => {
   const articles = getSortedArticles().slice(0, 3);
 
   return (
-    <section className="py-12 md:py-20 bg-[var(--sukla-ivory)]">
+    <section className="py-12 md:py-20 bg-white">
       <div className="editorial-container">
         <div className="mb-10 text-center md:mb-12">
           <span className="eyebrow mb-2 block text-xs text-[var(--sukla-terracotta-text)]">The Sukla Journal</span>

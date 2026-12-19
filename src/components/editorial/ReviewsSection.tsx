@@ -8,7 +8,7 @@ import { ReviewsSlider } from '@/components/editorial/ReviewsSlider';
 
 export const ReviewsSection: React.FC = () => {
   return (
-    <section className="font-[family-name:var(--font-montserrat)] py-8 md:py-14 bg-[var(--sukla-cream)] border-b border-[var(--sukla-muted-border)]">
+    <section className="font-[family-name:var(--font-montserrat)] py-8 md:py-14 bg-white border-b border-[var(--sukla-muted-border)]">
       <div className="editorial-container">
 
         <div className="mx-auto mb-6 md:mb-8 flex flex-col items-center justify-center gap-2 text-center md:flex-row md:gap-5">
@@ -26,7 +26,7 @@ export const ReviewsSection: React.FC = () => {
           {MOCK_REVIEWS.map((review) => (
             <div
               key={review.id}
-              className="basis-[82%] shrink-0 snap-center p-4 text-center md:basis-auto md:shrink md:text-left md:p-6 bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] flex flex-col justify-between space-y-3 md:space-y-4 md:shadow-subtle md:hover:border-[var(--sukla-taupe)] transition-colors"
+              className="basis-[82%] shrink-0 snap-center p-4 text-center md:basis-auto md:shrink md:text-left md:p-6 bg-white border border-[var(--sukla-muted-border)] flex flex-col justify-between space-y-3 md:space-y-4 md:shadow-subtle md:hover:border-[var(--sukla-taupe)] transition-colors"
             >
               {(review.rating || review.verifiedPurchase || review.title || review.content) && (
                 <div className="space-y-2 md:space-y-4">

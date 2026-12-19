@@ -11,7 +11,7 @@ interface FilterBarProps {
 }
 
 export const MOBILE_SELECT_CLASS =
-  'w-full bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] p-3 text-xs text-[var(--sukla-charcoal)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sukla-charcoal)]';
+  'w-full bg-white border border-[var(--sukla-muted-border)] p-3 text-xs text-[var(--sukla-charcoal)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sukla-charcoal)]';
 
 /**
  * Shared filter state for the /shop controls. The desktop rail (FilterBar) and
@@ -139,7 +139,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({ totalCount }) => {
                         <span
                           className={`flex items-center gap-2 px-2 py-1 border-l-2 transition-colors hover:text-[var(--sukla-charcoal)] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--sukla-charcoal)] ${
                             isSelected
-                              ? 'border-[var(--sukla-terracotta)] bg-[var(--sukla-ivory)] font-semibold text-[var(--sukla-charcoal)]'
+                              ? 'border-[var(--sukla-terracotta)] bg-white font-semibold text-[var(--sukla-charcoal)]'
                               : 'border-transparent text-[var(--sukla-charcoal)]/75'
                           }`}
                         >
@@ -199,7 +199,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({ totalCount }) => {
             role="dialog"
             aria-modal="true"
             aria-labelledby={panelTitleId}
-            className="bg-[var(--sukla-ivory)] w-full max-h-[85vh] rounded-t-2xl p-6 overflow-y-auto space-y-6"
+            className="bg-white w-full max-h-[85vh] rounded-t-2xl p-6 overflow-y-auto space-y-6"
           >
             <div className="flex justify-between items-center pb-4 border-b border-[var(--sukla-muted-border)]">
               <h3 id={panelTitleId} className="heading text-base">Refine Catalogue</h3>

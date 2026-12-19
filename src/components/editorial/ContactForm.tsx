@@ -30,7 +30,7 @@ const ENQUIRY_TYPES = ['General enquiry', 'Trade & Designer', 'Custom rug', 'Ord
 const FIELD_KEYS: Record<string, keyof Fields> = { name: 'name', email: 'email', _replyto: 'email', phone: 'phone', message: 'message' };
 type FormspreeError = { field?: string; code?: string; message?: string };
 const inputClass =
-  'w-full bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] p-2.5 text-sm font-sans text-[var(--sukla-charcoal)] focus:outline-none focus:border-[var(--sukla-charcoal)]';
+  'w-full bg-white border border-[var(--sukla-muted-border)] p-2.5 text-sm font-sans text-[var(--sukla-charcoal)] focus:outline-none focus:border-[var(--sukla-charcoal)]';
 const errorClass = 'mt-1 text-xs font-sans text-red-700';
 
 export function ContactForm({ children }: { children?: React.ReactNode }) {

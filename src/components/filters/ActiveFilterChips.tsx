@@ -43,7 +43,7 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({ filters, c
           <Link
             href={hrefWithout(searchParams, chip.key)}
             aria-label={`Remove filter ${chip.keyLabel}: ${chip.label}`}
-            className="inline-flex items-center gap-2 border border-[var(--sukla-charcoal)]/30 bg-[var(--sukla-cream)] px-3 py-1.5 text-[var(--sukla-charcoal)] hover:border-[var(--sukla-charcoal)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sukla-charcoal)]"
+            className="inline-flex items-center gap-2 border border-[var(--sukla-charcoal)]/30 bg-white px-3 py-1.5 text-[var(--sukla-charcoal)] hover:border-[var(--sukla-charcoal)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sukla-charcoal)]"
           >
             <span>
               {chip.keyLabel}: {chip.label}

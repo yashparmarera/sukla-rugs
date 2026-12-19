@@ -11,7 +11,7 @@ export const metadata = {
 
 export default function SustainabilityPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)]">
+    <div className="flex flex-col min-h-screen bg-white">
       <Header />
 
       <main className="flex-1 py-16 md:py-24">
@@ -30,7 +30,7 @@ export default function SustainabilityPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="p-8 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] space-y-4">
+            <div className="p-8 bg-white border border-[var(--sukla-muted-border)] space-y-4">
               <Leaf className="w-8 h-8 text-emerald-700" />
               <h3 className="heading text-lg"><span className="nums">100%</span> Organic Natural Fibers</h3>
               <p className="text-xs font-sans text-[var(--sukla-charcoal)]/80 leading-relaxed">
@@ -38,7 +38,7 @@ export default function SustainabilityPage() {
               </p>
             </div>
 
-            <div className="p-8 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] space-y-4">
+            <div className="p-8 bg-white border border-[var(--sukla-muted-border)] space-y-4">
               <Droplet className="w-8 h-8 text-blue-700" />
               <h3 className="heading text-lg">AZO-Free Eco Dyeing</h3>
               <p className="text-xs font-sans text-[var(--sukla-charcoal)]/80 leading-relaxed">
@@ -46,7 +46,7 @@ export default function SustainabilityPage() {
               </p>
             </div>
 
-            <div className="p-8 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] space-y-4">
+            <div className="p-8 bg-white border border-[var(--sukla-muted-border)] space-y-4">
               <ShieldCheck className="w-8 h-8 text-[var(--sukla-terracotta)]" />
               <h3 className="heading text-lg">Fair Living Wages &amp; Care</h3>
               <p className="text-xs font-sans text-[var(--sukla-charcoal)]/80 leading-relaxed">
@@ -54,7 +54,7 @@ export default function SustainabilityPage() {
               </p>
             </div>
 
-            <div className="p-8 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] space-y-4">
+            <div className="p-8 bg-white border border-[var(--sukla-muted-border)] space-y-4">
               <Recycle className="w-8 h-8 text-amber-700" />
               <h3 className="heading text-lg">Biodegradable Legacy</h3>
               <p className="text-xs font-sans text-[var(--sukla-charcoal)]/80 leading-relaxed">

@@ -149,7 +149,7 @@ export const CookieConsent: React.FC = () => {
       aria-modal="false"
       aria-labelledby={headingId}
       aria-describedby={descId}
-      className="cookie-consent fixed inset-x-0 bottom-0 z-[45] max-h-[calc(100svh-1rem)] overflow-y-auto border-t border-[var(--sukla-muted-border)] bg-[var(--sukla-ivory)] px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6 font-sans text-[var(--sukla-charcoal)] shadow-[0_-12px_40px_-12px_rgba(33,29,27,0.25)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[26rem] sm:border sm:px-7 sm:pb-7 sm:pt-7 sm:shadow-[0_24px_60px_-20px_rgba(33,29,27,0.35)]"
+      className="cookie-consent fixed inset-x-0 bottom-0 z-[45] max-h-[calc(100svh-1rem)] overflow-y-auto border-t border-[var(--sukla-muted-border)] bg-white px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-6 font-sans text-[var(--sukla-charcoal)] shadow-[0_-12px_40px_-12px_rgba(33,29,27,0.25)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[26rem] sm:border sm:px-7 sm:pb-7 sm:pt-7 sm:shadow-[0_24px_60px_-20px_rgba(33,29,27,0.35)]"
     >
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-[var(--sukla-terracotta)]" />
 

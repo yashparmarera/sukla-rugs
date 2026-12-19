@@ -115,7 +115,7 @@ export const ShopBySize: React.FC = () => {
   return (
     <section
       aria-labelledby="shop-by-size-heading"
-      className="py-12 md:py-20 bg-[var(--sukla-ivory)] border-b border-[var(--sukla-muted-border)]"
+      className="py-12 md:py-20 bg-white border-b border-[var(--sukla-muted-border)]"
     >
       <div className="editorial-container">
         <div className="flex flex-col items-center text-center mb-10 md:mb-12">

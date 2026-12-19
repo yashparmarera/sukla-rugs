@@ -188,7 +188,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                   empty state. Development only: it must not be reachable by
                   production visitors through any URL parameter. */}
               {configurationError && process.env.NODE_ENV === 'development' && (
-                <div className="mb-6 border border-[var(--sukla-terracotta-text)] bg-[var(--sukla-cream)] px-4 py-3 font-sans text-sm text-[var(--sukla-charcoal)]">
+                <div className="mb-6 border border-[var(--sukla-terracotta-text)] bg-white px-4 py-3 font-sans text-sm text-[var(--sukla-charcoal)]">
                   <strong>Configuration error:</strong> the mapped Shopify collection was not found. Check{' '}
                   <code>
                     {source && source.kind === 'style' ? 'STYLE_COLLECTION_MAP' : 'CONSTRUCTION_COLLECTION_MAP'}
@@ -199,7 +199,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
 
               {/* Product Grid or Empty State */}
               {products.length === 0 && activeLabels.length > 0 ? (
-                <div className="py-24 text-center space-y-4 border border-[var(--sukla-muted-border)] bg-[var(--sukla-cream)]">
+                <div className="py-24 text-center space-y-4 border border-[var(--sukla-muted-border)] bg-white">
                   <KnotGlyph size="md" className="text-[var(--sukla-taupe-text)]" />
                   <h2 className="heading text-xl text-[var(--sukla-charcoal)]">{emptyHeading}</h2>
                   <p className="font-sans text-sm text-[var(--sukla-charcoal)]/70 max-w-md mx-auto leading-relaxed">
@@ -213,7 +213,7 @@ export default async function ShopPage({ searchParams }: ShopPageProps) {
                   </Link>
                 </div>
               ) : products.length === 0 ? (
-                <div className="py-24 text-center space-y-4 border border-[var(--sukla-muted-border)] bg-[var(--sukla-cream)]">
+                <div className="py-24 text-center space-y-4 border border-[var(--sukla-muted-border)] bg-white">
                   <KnotGlyph size="md" className="text-[var(--sukla-taupe-text)]" />
                   <h2 className="heading text-xl text-[var(--sukla-charcoal)]">
                     No Rugs Match Your Filter Criteria

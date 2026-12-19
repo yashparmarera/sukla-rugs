@@ -12,7 +12,7 @@ export const metadata = {
 
 export default function CustomRugsPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)]">
+    <div className="flex flex-col min-h-screen bg-white">
       <Header />
 
       <main className="flex-1 py-16 md:py-24">
@@ -30,7 +30,7 @@ export default function CustomRugsPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] p-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white border border-[var(--sukla-muted-border)] p-8">
             <div className="space-y-3">
               <h3 className="heading text-lg">Custom Dimensions &amp; Shapes</h3>
               <p className="text-xs font-sans text-[var(--sukla-charcoal)]/80 leading-relaxed">

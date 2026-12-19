@@ -70,7 +70,7 @@ export default async function JournalArticlePage({ params }: ArticlePageProps) {
   const firstParagraphIndex = blocks.findIndex((b) => b.type === 'p');
 
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)]">
+    <div className="flex flex-col min-h-screen bg-white">
       <Header />
 
       <main className="flex-1">

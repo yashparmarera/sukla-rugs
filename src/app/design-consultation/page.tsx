@@ -28,7 +28,7 @@ export default function DesignConsultationPage() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)]">
+    <div className="flex flex-col min-h-screen bg-white">
       <Header />
 
       <main className="flex-1 py-16 md:py-24">
@@ -48,7 +48,7 @@ export default function DesignConsultationPage() {
           </div>
 
           {submitted ? (
-            <div className="p-12 bg-[var(--sukla-cream)] border border-[var(--sukla-terracotta)] text-center space-y-4 shadow-subtle">
+            <div className="p-12 bg-white border border-[var(--sukla-terracotta)] text-center space-y-4 shadow-subtle">
               <div className="w-12 h-12 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center mx-auto">
                 <Check className="w-6 h-6" />
               </div>
@@ -60,7 +60,7 @@ export default function DesignConsultationPage() {
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] p-8 sm:p-12 space-y-6 shadow-subtle">
+            <form onSubmit={handleSubmit} className="bg-white border border-[var(--sukla-muted-border)] p-8 sm:p-12 space-y-6 shadow-subtle">
               
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
@@ -72,7 +72,7 @@ export default function DesignConsultationPage() {
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none focus:border-[var(--sukla-charcoal)]"
+                    className="w-full bg-white border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none focus:border-[var(--sukla-charcoal)]"
                   />
                 </div>
 
@@ -85,7 +85,7 @@ export default function DesignConsultationPage() {
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none focus:border-[var(--sukla-charcoal)]"
+                    className="w-full bg-white border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none focus:border-[var(--sukla-charcoal)]"
                   />
                 </div>
               </div>
@@ -98,7 +98,7 @@ export default function DesignConsultationPage() {
                   <select
                     value={formData.roomType}
                     onChange={(e) => setFormData({ ...formData, roomType: e.target.value })}
-                    className="w-full bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none"
+                    className="w-full bg-white border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none"
                   >
                     <option value="Living Room">Living Room</option>
                     <option value="Primary Bedroom">Primary Bedroom</option>
@@ -115,7 +115,7 @@ export default function DesignConsultationPage() {
                   <select
                     value={formData.budget}
                     onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    className="w-full bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none"
+                    className="w-full bg-white border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none"
                   >
                     <option value="₹1,25,000 - ₹2,00,000">₹1,25,000 - ₹2,00,000</option>
                     <option value="₹2,00,000 - ₹4,00,000">₹2,00,000 - ₹4,00,000</option>
@@ -134,7 +134,7 @@ export default function DesignConsultationPage() {
                   value={formData.notes}
                   onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                   placeholder="Share room dimensions, lighting conditions, or color palettes..."
-                  className="w-full bg-[var(--sukla-ivory)] border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none"
+                  className="w-full bg-white border border-[var(--sukla-muted-border)] p-3 text-xs font-sans focus:outline-none"
                 />
               </div>
 

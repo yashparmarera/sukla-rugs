@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function ReturnsPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)]">
+    <div className="flex flex-col min-h-screen bg-white">
       <Header />
       <PolicyDocument doc={RETURN_POLICY} />
       <Footer />

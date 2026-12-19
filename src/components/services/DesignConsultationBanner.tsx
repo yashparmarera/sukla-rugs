@@ -6,7 +6,7 @@ export const DesignConsultationBanner: React.FC = () => {
   return (
     <section className="py-12 md:py-20 bg-[var(--sukla-sand)]/60 border-y border-[var(--sukla-muted-border)]">
       <div className="editorial-container">
-        <div className="text-center lg:text-left md:bg-[var(--sukla-ivory)] md:border md:border-[var(--sukla-muted-border)] p-0 md:p-16 md:shadow-subtle grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="text-center lg:text-left md:bg-white md:border md:border-[var(--sukla-muted-border)] p-0 md:p-16 md:shadow-subtle grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           <div className="lg:col-span-8 space-y-4">
             <div className="inline-flex items-center justify-center lg:justify-start gap-2 text-xs uppercase tracking-[0.25em] text-[var(--sukla-terracotta-text)] font-sans">

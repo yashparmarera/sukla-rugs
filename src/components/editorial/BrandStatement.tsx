@@ -4,7 +4,7 @@ import { SectionRule } from '@/components/ui/SectionRule';
 
 export const BrandStatement: React.FC = () => {
   return (
-    <section className="py-20 md:py-28 bg-[var(--sukla-ivory)] text-center">
+    <section className="py-20 md:py-28 bg-white text-center">
       <div className="editorial-container max-w-4xl mx-auto space-y-6">
         
         <KnotGlyph size="md" className="text-[var(--sukla-terracotta)]" />

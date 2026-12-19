@@ -146,7 +146,7 @@ export const BehindTheScenes: React.FC = () => {
             type="button"
             onClick={() => setIsPaused((p) => !p)}
             aria-label={isPaused ? 'Play slideshow' : 'Pause slideshow'}
-            className="absolute right-3 top-3 z-50 flex h-9 w-9 items-center justify-center border border-[var(--sukla-charcoal)]/20 bg-[var(--sukla-cream)] text-[var(--sukla-charcoal)] transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sukla-terracotta)]"
+            className="absolute right-3 top-3 z-50 flex h-9 w-9 items-center justify-center border border-[var(--sukla-charcoal)]/20 bg-white text-[var(--sukla-charcoal)] transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sukla-terracotta)]"
           >
             {isPaused ? <Play aria-hidden="true" className="h-4 w-4" /> : <Pause aria-hidden="true" className="h-4 w-4" />}
           </button>
@@ -188,7 +188,7 @@ export const BehindTheScenes: React.FC = () => {
                       onClick={() => handleChipClick(index)}
                       className={`group relative flex items-center gap-3 rounded-full border px-5 py-3 text-left transition-all duration-[1200ms] ease-out focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sukla-terracotta)] ${
                         isActive
-                          ? 'z-10 border-[var(--sukla-cream)] bg-[var(--sukla-cream)] text-[var(--sukla-charcoal)]'
+                          ? 'z-10 border-[var(--sukla-cream)] bg-white text-[var(--sukla-charcoal)]'
                           : 'border-white/20 bg-transparent text-white/90 hover:border-white/40 hover:text-white'
                       }`}
                     >
@@ -229,7 +229,7 @@ export const BehindTheScenes: React.FC = () => {
                     }}
                     style={{ pointerEvents: isActive ? 'auto' : 'none' }}
                     transition={cardSpring}
-                    className="absolute inset-0 origin-center overflow-hidden border-0 border-[var(--sukla-cream)] bg-[var(--sukla-cream)] shadow-subtle md:border-8"
+                    className="absolute inset-0 origin-center overflow-hidden border-0 border-[var(--sukla-cream)] bg-white shadow-subtle md:border-8"
                   >
                     <Image
                       src={item.image}
@@ -252,7 +252,7 @@ export const BehindTheScenes: React.FC = () => {
                           transition={reduceMotion ? { duration: 0 } : { duration: 0.9, ease: SOFT_EASE }}
                           className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col justify-end bg-gradient-to-t from-black/90 via-black/60 to-transparent p-5 pt-28 sm:p-6 sm:pt-32"
                         >
-                          <span className="mb-3 flex w-fit items-center gap-2.5 rounded-full border border-white/30 bg-[var(--sukla-cream)] px-4 py-2 font-sans text-[11px] uppercase tracking-[0.15em] text-[var(--sukla-charcoal)]">
+                          <span className="mb-3 flex w-fit items-center gap-2.5 rounded-full border border-white/30 bg-white px-4 py-2 font-sans text-[11px] uppercase tracking-[0.15em] text-[var(--sukla-charcoal)]">
                             <item.icon aria-hidden="true" className="h-4 w-4 shrink-0 text-[var(--sukla-terracotta-dark)]" strokeWidth={1.6} />
                             {item.label}
                           </span>

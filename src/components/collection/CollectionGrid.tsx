@@ -10,7 +10,7 @@ interface CollectionGridProps {
 
 export const CollectionGrid: React.FC<CollectionGridProps> = ({ collections }) => {
   return (
-    <section className="py-20 md:py-28 bg-[var(--sukla-ivory)]">
+    <section className="py-20 md:py-28 bg-white">
       <div className="editorial-container">
         
         <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
@@ -30,7 +30,7 @@ export const CollectionGrid: React.FC<CollectionGridProps> = ({ collections }) =
             <Link
               key={col.id}
               href={`/collections/${col.handle}`}
-              className="group relative flex flex-col bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] overflow-hidden shadow-subtle hover:shadow-hover transition-all duration-500"
+              className="group relative flex flex-col bg-white border border-[var(--sukla-muted-border)] overflow-hidden shadow-subtle hover:shadow-hover transition-all duration-500"
             >
               {/* Collection Image */}
               <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--sukla-sand)]">

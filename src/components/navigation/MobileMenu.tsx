@@ -85,7 +85,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ onClose, onOpenCart, car
       role="dialog"
       aria-modal="true"
       aria-label="Site menu"
-      className="fixed inset-0 z-50 lg:hidden flex flex-col bg-[var(--sukla-ivory)] text-[var(--sukla-charcoal)] font-sans"
+      className="fixed inset-0 z-50 lg:hidden flex flex-col bg-white text-[var(--sukla-charcoal)] font-sans"
     >
       <div className="flex items-center gap-3 border-b border-[var(--sukla-muted-border)] px-4 py-3">
         <button autoFocus type="button" onClick={onClose} aria-label="Close menu" className="p-1">
