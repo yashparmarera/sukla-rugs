@@ -55,13 +55,13 @@ export default function CustomisationPage() {
             video band, matching the home hero design language. */}
         <section aria-labelledby="customisation-hero-heading" className="relative bg-[var(--sukla-charcoal)]">
           <video
-            src="/images/custom-page/customrug7.mp4"
+            src="/images/custom-page/customrug7-fast.mp4"
             poster="/images/custom-page/grid1.jpg"
             loop
             playsInline
             autoPlay
             muted
-            preload="metadata"
+            preload="auto"
             disablePictureInPicture
             aria-hidden="true"
             tabIndex={-1}
