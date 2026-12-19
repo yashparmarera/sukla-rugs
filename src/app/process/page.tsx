@@ -19,6 +19,8 @@ interface Stage {
   image: string;
   /** Optional: when set, renders a looping muted video instead of the image. */
   video?: string;
+  /** Optional Tailwind aspect class override, e.g. 'aspect-[9/16]'. Defaults to 'aspect-[4/3]'. */
+  aspect?: string;
 }
 
 const STAGES: Stage[] = [
@@ -66,7 +68,9 @@ const STAGES: Stage[] = [
     title: 'Washing & Natural Sun Drying',
     subtitle: 'Herbal Washing & Sun Bleaching',
     description: 'Freshly cut rugs undergo multiple wash cycles with natural eco-soaps and pure water to release loose fibers and enhance luster. Rugs are then dried flat under the sun on Bhadohi open drying lawns.',
-    image: 'https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=1000&q=85'
+    image: 'https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=1000&q=85',
+    video: '/videos/washing-sukla.mp4',
+    aspect: 'aspect-[9/16]'
   },
   {
     num: '07',
@@ -120,7 +124,7 @@ export default function ProcessPage() {
               >
                 {/* Image */}
                 <div className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1'}`}>
-                  <div className="relative aspect-[4/3] w-full bg-[var(--sukla-sand)] border border-[var(--sukla-muted-border)] overflow-hidden shadow-subtle">
+                  <div className={`relative ${stage.aspect ?? 'aspect-[4/3]'} w-full bg-[var(--sukla-sand)] border border-[var(--sukla-muted-border)] overflow-hidden shadow-subtle`}>
                     {stage.video ? (
                       <video
                         src={stage.video}
