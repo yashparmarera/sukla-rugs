@@ -94,8 +94,8 @@ export const Header: React.FC<HeaderProps> = ({ transparent = false }) => {
           isOverlay
             ? 'top-0 bg-transparent border-b border-transparent py-4 shadow-none'
             : isScrolled
-            ? 'top-0 bg-[var(--sukla-ivory)]/95 backdrop-blur-md border-b border-[var(--sukla-muted-border)] py-2 shadow-subtle'
-            : 'top-0 bg-[var(--sukla-ivory)] border-b border-[var(--sukla-muted-border)]/60 py-2'
+            ? 'top-0 bg-white/95 backdrop-blur-md border-b border-[var(--sukla-muted-border)] py-2 shadow-subtle'
+            : 'top-0 bg-white border-b border-[var(--sukla-muted-border)]/60 py-2'
         }`}
       >
         <div className="w-full px-4 md:px-5 flex items-center justify-between gap-4">

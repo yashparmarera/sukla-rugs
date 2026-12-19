@@ -27,6 +27,7 @@
   --accent-loop: #49201B;
   --accent-jute: #3F9196;
 
+
   /* Typography
      Three-family system, each loaded via next/font (see app/layout.tsx):
      - display: Jost (modern geometric/architectural sans)
