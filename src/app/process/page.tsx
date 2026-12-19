@@ -11,7 +11,17 @@ export const metadata = {
   description: 'Trace the 14-week journey of a Sukla rug from raw fiber sourcing and vat dyeing to master hand knotting, shearing, and sun washing in Bhadohi, UP.'
 };
 
-const STAGES = [
+interface Stage {
+  num: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  /** Optional: when set, renders a looping muted video instead of the image. */
+  video?: string;
+}
+
+const STAGES: Stage[] = [
   {
     num: '01',
     title: 'Fiber Sourcing & Hand-Carding',
@@ -31,7 +41,8 @@ const STAGES = [
     title: 'Eco-Friendly Vat Dyeing',
     subtitle: 'Non-Toxic AZO-Free Pigment Ingestion',
     description: 'Yarns are submerged in open copper vats heated over controlled flame. We use non-toxic, eco-certified dyes to achieve rich terracotta, indigo, and olive hues that resist fading across decades of light exposure.',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85'
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85',
+    video: '/videos/dyeing-sukla.mp4'
   },
   {
     num: '04',
@@ -107,13 +118,28 @@ export default function ProcessPage() {
                 {/* Image */}
                 <div className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1'}`}>
                   <div className="relative aspect-[4/3] w-full bg-[var(--sukla-sand)] border border-[var(--sukla-muted-border)] overflow-hidden shadow-subtle">
-                    <Image
-                      src={stage.image}
-                      alt={stage.title}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      className="object-cover"
-                    />
+                    {stage.video ? (
+                      <video
+                        src={stage.video}
+                        poster={stage.image}
+                        muted
+                        loop
+                        playsInline
+                        autoPlay
+                        preload="metadata"
+                        disablePictureInPicture
+                        aria-label={stage.title}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    ) : (
+                      <Image
+                        src={stage.image}
+                        alt={stage.title}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover"
+                      />
+                    )}
                     <span className="nums absolute top-4 left-4 text-2xl font-semibold px-3 py-1 bg-[var(--sukla-charcoal)] text-white">
                       {stage.num}
                     </span>
