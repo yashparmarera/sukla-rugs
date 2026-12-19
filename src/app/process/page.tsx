@@ -34,7 +34,8 @@ const STAGES: Stage[] = [
     title: 'Hand-Spinning Raw Yarn',
     subtitle: 'Preserving Organic Texture & Irregular Abrash',
     description: 'Using traditional wooden spinning wheels (charkhas), master spinners convert carded wool into yarn. The subtle variations in twist density are intentional—this organic irregularity creates the prized abrash color tone depth in finished rugs.',
-    image: 'https://images.unsplash.com/photo-1579656381226-5fc0f0100c3b?auto=format&fit=crop&w=1000&q=85'
+    image: 'https://images.unsplash.com/photo-1579656381226-5fc0f0100c3b?auto=format&fit=crop&w=1000&q=85',
+    video: '/videos/handspinning-raw-yarn.mp4'
   },
   {
     num: '03',
@@ -49,7 +50,8 @@ const STAGES: Stage[] = [
     title: 'Loom Warping & Pattern Drafting',
     subtitle: 'Setting the Foundation on Vertical Wooden Looms',
     description: 'Cotton or silk warp threads are stretched under precise tension onto heavy vertical loom frames. Master weavers refer to detailed hand-painted graph maps (Naksha) that dictate knot placement down to individual pixels.',
-    image: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=1000&q=85'
+    image: 'https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=1000&q=85',
+    video: '/videos/loomwarping-sukla.mp4'
   },
   {
     num: '05',
