@@ -58,7 +58,8 @@ const STAGES: Stage[] = [
     title: 'Hand-Knotting & Weaving',
     subtitle: 'Up to 1,200,000 Individually Tied Knots',
     description: 'Sustained over 12 to 16 weeks, master artisans tie each knot by hand, slicing the yarn with a curved weaver’s knife (Chhuri) before packing the row down with a heavy iron comb (Panja).',
-    image: 'https://images.unsplash.com/photo-1579656381226-5fc0f0100c3b?auto=format&fit=crop&w=1000&q=85'
+    image: 'https://images.unsplash.com/photo-1579656381226-5fc0f0100c3b?auto=format&fit=crop&w=1000&q=85',
+    video: '/videos/weaving-sukla.mp4'
   },
   {
     num: '06',
@@ -78,7 +79,7 @@ const STAGES: Stage[] = [
 
 export default function ProcessPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--sukla-ivory)]">
+    <div className="flex flex-col min-h-screen bg-white">
       <Header />
 
       <Image
