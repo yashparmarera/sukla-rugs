@@ -41,6 +41,7 @@ export const SHOP_MENU: readonly ShopMenuColumn[] = [
     id: 'style',
     heading: 'Style',
     items: [
+      item('Oushak', 'style', 'oushak'),
       item('Traditional', 'style', 'traditional'),
       item('Modern', 'style', 'modern'),
       item('Contemporary', 'style', 'contemporary'),
