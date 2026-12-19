@@ -46,7 +46,7 @@
 
 /* ---------------------------------------------------------------------------
    Typography system utilities
-   Display (Jost) · Editorial (Ibarra) · UI + numbers (Inter)
+   Display (Montserrat) · Editorial (Ibarra) · UI + numbers (Inter)
    --------------------------------------------------------------------------- */
 @layer components {
   /* Major hero / page headlines — light, architectural, natural case */
@@ -90,6 +90,14 @@
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums lining-nums;
     font-feature-settings: "tnum", "lnum";
+  }
+
+  /* Long media timelines (/process stage rows): let the browser skip layout
+     and paint for rows far outside the viewport. The intrinsic-size estimate
+     keeps scrollbar geometry stable; rows still render normally near view. */
+  .stage-row {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
   }
 
   /* Custom scrollbar for ultra luxury look */

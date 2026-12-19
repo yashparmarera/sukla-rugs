@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Jost, Ibarra_Real_Nova, Inter, Montserrat } from "next/font/google";
+import { Ibarra_Real_Nova, Inter, Montserrat } from "next/font/google";
 import "./globals.css";
 import { CurrencyProvider } from "@/components/providers/CurrencyProvider";
 import { WishlistProvider } from "@/components/providers/WishlistProvider";
@@ -26,15 +26,7 @@ const ibarraRealNova = Ibarra_Real_Nova({
   weight: ["400", "500", "600"],
 });
 
-// Display: modern geometric/architectural sans
-const jost = Jost({
-  variable: "--font-jost",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["300", "400", "500"],
-});
-
-// Home hero headline, header/mobile-menu brand wordmark, reviews section
+// Display face for every headline, wordmark and section lead (was Jost)
 const montserrat = Montserrat({
   variable: "--font-montserrat",
   subsets: ["latin"],
@@ -72,7 +64,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${jost.variable} ${ibarraRealNova.variable} ${inter.variable} ${montserrat.variable} h-full antialiased`}
+      className={`${ibarraRealNova.variable} ${inter.variable} ${montserrat.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col pt-[56px] md:pt-[92px]" suppressHydrationWarning>

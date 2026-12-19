@@ -30,10 +30,10 @@
 
   /* Typography
      Three-family system, each loaded via next/font (see app/layout.tsx):
-     - display: Jost (modern geometric/architectural sans)
+     - display: Montserrat (headlines, wordmarks, section leads)
      - serif:   Ibarra Real Nova (editorial storytelling + hero headline)
      - sans:    Inter (UI, body, and all functional numbers) */
-  --font-display: var(--font-jost), 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-montserrat), 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: var(--font-ibarra), Georgia, 'Times New Roman', serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 

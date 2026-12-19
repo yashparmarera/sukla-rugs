@@ -90,11 +90,11 @@ export const Header: React.FC<HeaderProps> = ({ transparent = false }) => {
     <>
       {/* Main Navbar */}
       <header
-        className={`fixed left-0 right-0 z-50 w-full transition-all duration-500 ${
+        className={`fixed left-0 right-0 z-50 w-full transition-colors duration-300 ${
           isOverlay
             ? 'top-0 bg-transparent border-b border-transparent py-4 shadow-none'
             : isScrolled
-            ? 'top-0 bg-white/95 backdrop-blur-md border-b border-[var(--sukla-muted-border)] py-2 shadow-subtle'
+            ? 'top-0 bg-white border-b border-[var(--sukla-muted-border)] py-2 shadow-subtle'
             : 'top-0 bg-white border-b border-[var(--sukla-muted-border)]/60 py-2'
         }`}
       >
