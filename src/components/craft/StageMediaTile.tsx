@@ -16,52 +16,18 @@ interface StageMediaTileProps {
 }
 
 /**
- * Playback scheduler shared by every stage tile on the page.
- *
- * Why it exists: more than one or two simultaneously playing H.264 streams can
- * exceed an integrated GPU's decode pipeline and fall back to software decode,
- * which stutters scrolling. The page therefore never plays more than
- * MAX_PLAYING stage videos at once. Tiles register themselves in page order;
- * `schedule()` grants the first MAX_PLAYING in-view tiles a play slot and
- * pauses every other mounted video, whether it is near the viewport or merely
- * inside the mount band. Changing MAX_PLAYING to 1 tightens the cap further.
- */
-const MAX_PLAYING = 2;
-
-interface TileSlot {
-  /** True while the tile is inside the mount/approach band. */
-  inBand: boolean;
-  requestPlay: () => void;
-  pause: () => void;
-}
-
-const stageTiles = new Set<TileSlot>();
-
-function scheduleStagePlayback(): void {
-  let slots = MAX_PLAYING;
-  for (const tile of stageTiles) {
-    if (tile.inBand && slots > 0) {
-      slots -= 1;
-      tile.requestPlay();
-    } else {
-      tile.pause();
-    }
-  }
-}
-
-/**
  * Stage media tile for the /process timeline.
  *
  * Scrolling performance contract (eight stage videos exist on this page):
- * - Far from the viewport a tile renders ONLY the local poster image (lazy
- *   next/image): no HTMLMediaElement, no metadata request, no decoder slot.
- * - Inside the approach band the video element mounts; the shared scheduler
- *   decides whether it may play (at most MAX_PLAYING at any moment) and
- *   pauses it otherwise. Leaving the band unmounts the element again, so its
- *   decoder slot and buffered data are released instead of idled.
+ * - Before a tile is near the viewport it renders ONLY the local poster image
+ *   (lazy next/image), so no HTMLMediaElement, metadata request or decode
+ *   exists for offscreen stages.
+ * - When the tile enters the 150%-rootMargin approach zone, the video element
+ *   mounts, loads and starts playing; leaving the viewport pauses it. The
+ *   element stays mounted afterwards to avoid reload churn on repeat scrolls.
  * - Videos are muted/looped/playsInline with preload="none"; the poster stays
- *   as the pre-play frame. State is only set from observer callbacks, so no
- *   setState-in-effect lint pattern is added.
+ *   as the pre-play frame. State is only set from observer callbacks and the
+ *   mount effect touches refs, so no setState-in-effect lint pattern is added.
  * - Tiles without a video remain plain optimized images.
  */
 export const StageMediaTile: React.FC<StageMediaTileProps> = ({
@@ -81,55 +47,42 @@ export const StageMediaTile: React.FC<StageMediaTileProps> = ({
       return;
     }
 
-    const slot: TileSlot = {
-      inBand: false,
-      requestPlay: () => {
-        const node = videoRef.current;
-        if (node) {
-          node.load();
-          node.play().catch(() => {
-            /* Autoplay can be refused until first interaction; the poster stays visible. */
-          });
-        }
-      },
-      pause: () => {
-        videoRef.current?.pause();
-      }
-    };
-    stageTiles.add(slot);
-
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          slot.inBand = entry.isIntersecting;
           if (entry.isIntersecting) {
             setVideoMounted(true);
+            const node = videoRef.current;
+            if (node) {
+              node.load();
+              node.play().catch(() => {
+                /* Autoplay can be refused until first interaction; the poster stays visible. */
+              });
+            }
           } else {
-            // Far outside the approach band: drop the element entirely so its
-            // decoder slot and buffer are released, not merely paused.
-            setVideoMounted(false);
+            videoRef.current?.pause();
           }
         }
-        scheduleStagePlayback();
       },
-      { rootMargin: '100% 0px', threshold: 0.01 }
+      { rootMargin: '75% 0px', threshold: 0.01 }
     );
 
     observer.observe(root);
-    return () => {
-      stageTiles.delete(slot);
-      observer.disconnect();
-      scheduleStagePlayback();
-    };
+    return () => observer.disconnect();
   }, [video]);
 
-  // After the element mounts, let the scheduler decide promptly whether this
-  // tile holds one of the play slots.
+  // Start playback once the element exists after the first approach.
   useEffect(() => {
     if (!videoMounted) {
       return;
     }
-    scheduleStagePlayback();
+    const node = videoRef.current;
+    if (node) {
+      node.load();
+      node.play().catch(() => {
+        /* Poster remains visible if playback is refused. */
+      });
+    }
   }, [videoMounted]);
 
   return (
