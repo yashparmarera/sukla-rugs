@@ -40,22 +40,22 @@ export function TradeDesignerContent({ headingAs = 'h1', showApplication = true 
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="p-6 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] space-y-2">
+        <div className="p-6 bg-white border border-[var(--sukla-muted-border)] space-y-2">
           <span className="block heading text-lg">Exclusive Trade Net Pricing</span>
           <p className="text-xs font-sans text-[var(--sukla-charcoal)]/80">Tiered net pricing across all standard collections and custom orders.</p>
         </div>
-        <div className="p-6 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] space-y-2">
+        <div className="p-6 bg-white border border-[var(--sukla-muted-border)] space-y-2">
           <span className="block heading text-lg">Complimentary Strike-Off Swatches</span>
           <p className="text-xs font-sans text-[var(--sukla-charcoal)]/80">12x12 inch hand-woven strike-off memos delivered within 10 days for client approval.</p>
         </div>
-        <div className="p-6 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] space-y-2">
+        <div className="p-6 bg-white border border-[var(--sukla-muted-border)] space-y-2">
           <span className="block heading text-lg">Dedicated Loom Concierge</span>
           <p className="text-xs font-sans text-[var(--sukla-charcoal)]/80">Direct communication with our Bhadohi loom manager for progress updates.</p>
         </div>
       </div>
 
       {showApplication && (
-        <div className="bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] p-8 sm:p-12 shadow-subtle space-y-6">
+        <div className="bg-white border border-[var(--sukla-muted-border)] p-8 sm:p-12 shadow-subtle space-y-6">
           <h2 className="display-lg text-2xl text-[var(--sukla-charcoal)]">
             Apply for Trade Membership
           </h2>

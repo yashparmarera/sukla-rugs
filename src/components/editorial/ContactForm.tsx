@@ -118,11 +118,11 @@ export function ContactForm({ children }: { children?: React.ReactNode }) {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center font-sans text-sm">
-        <a href={PHONE_TEL} className="p-4 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] hover:border-[var(--sukla-charcoal)]">
+        <a href={PHONE_TEL} className="p-4 bg-white border border-[var(--sukla-muted-border)] hover:border-[var(--sukla-charcoal)]">
           <span className="block text-xs uppercase tracking-[0.2em] text-[var(--sukla-taupe-text)]">Phone</span>
           <span className="nums">{PHONE_DISPLAY}</span>
         </a>
-        <a href={EMAIL_HREF} className="p-4 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] hover:border-[var(--sukla-charcoal)]">
+        <a href={EMAIL_HREF} className="p-4 bg-white border border-[var(--sukla-muted-border)] hover:border-[var(--sukla-charcoal)]">
           <span className="block text-xs uppercase tracking-[0.2em] text-[var(--sukla-taupe-text)]">Email</span>
           {EMAIL}
         </a>
@@ -130,7 +130,7 @@ export function ContactForm({ children }: { children?: React.ReactNode }) {
           href={whatsappUrl()}
           target="_blank"
           rel="noopener noreferrer"
-          className="p-4 bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] hover:border-[var(--sukla-charcoal)]"
+          className="p-4 bg-white border border-[var(--sukla-muted-border)] hover:border-[var(--sukla-charcoal)]"
         >
           <span className="block text-xs uppercase tracking-[0.2em] text-[var(--sukla-taupe-text)]">WhatsApp</span>
           Chat with us
@@ -138,7 +138,7 @@ export function ContactForm({ children }: { children?: React.ReactNode }) {
         </a>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 overflow-hidden bg-[var(--sukla-cream)] border border-[var(--sukla-muted-border)] shadow-subtle">
+      <div className="grid grid-cols-1 md:grid-cols-2 overflow-hidden bg-white border border-[var(--sukla-muted-border)] shadow-subtle">
         <div className="min-w-0 p-6 sm:p-8">
         <div aria-live="polite" role="status">
           {sent && (
