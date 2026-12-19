@@ -64,7 +64,7 @@ function LinkColumn({ heading, links, label }: { heading: string; links: FooterL
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="border-t border-[var(--sukla-muted-border)] bg-[var(--sukla-cream)] font-sans text-[var(--sukla-charcoal)]">
+    <footer className="border-t border-[var(--sukla-muted-border)] bg-white font-sans text-[var(--sukla-charcoal)]">
       {/* Mobile: compact rhythm (owner request); every md:/lg: value below is
           the previous desktop/tablet spacing, unchanged. */}
       <div className="editorial-container pt-6 pb-4 md:pt-12 md:pb-6">

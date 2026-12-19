@@ -21,6 +21,9 @@ interface Stage {
   video?: string;
   /** Optional Tailwind aspect class override, e.g. 'aspect-[9/16]'. Defaults to 'aspect-[4/3]'. */
   aspect?: string;
+  /** Optional Tailwind width/sizing override for the media frame (portrait videos
+      render about a third of the column width). Defaults to full column width. */
+  frameWidth?: string;
 }
 
 const STAGES: Stage[] = [
@@ -29,7 +32,7 @@ const STAGES: Stage[] = [
     title: 'Fiber Sourcing & Hand-Carding',
     subtitle: 'Selecting Premium New Zealand & Bikaner Raw Wool',
     description: 'Every rug begins with raw fiber selection. We source high-crimp, long-staple New Zealand wool for resilient softness and Bikaner wool for structural elasticity. Fibers are hand-carded using traditional wooden combs to align the natural strands.',
-    image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85'
+    image: '/videos/craft-1.jpg'
   },
   {
     num: '02',
@@ -70,7 +73,8 @@ const STAGES: Stage[] = [
     description: 'Freshly cut rugs undergo multiple wash cycles with natural eco-soaps and pure water to release loose fibers and enhance luster. Rugs are then dried flat under the sun on Bhadohi open drying lawns.',
     image: 'https://images.unsplash.com/photo-1567016432779-094069958ea5?auto=format&fit=crop&w=1000&q=85',
     video: '/videos/washing-sukla.mp4',
-    aspect: 'aspect-[9/16]'
+    aspect: 'aspect-[9/16]',
+    frameWidth: 'w-1/2 mx-auto'
   },
   {
     num: '07',
@@ -78,7 +82,7 @@ const STAGES: Stage[] = [
     subtitle: 'Precision Sculpting & Edge Binding',
     description: 'Master shears sculpt the pile height to exact millimeter tolerances, carving design outlines for tactile definition. Every selvage edge is hand-bound before receiving the SUKLA RUGS stamp of authenticity.',
     image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85',
-    video: '/videos/shearing-sukla.mp4'
+    video: '/videos/craft-7-edgebinding-fast.mp4'
   }
 ];
 
@@ -125,7 +129,7 @@ export default function ProcessPage() {
               >
                 {/* Image */}
                 <div className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-2' : 'lg:order-1'}`}>
-                  <div className={`relative ${stage.aspect ?? 'aspect-[4/3]'} w-full bg-[var(--sukla-sand)] border border-[var(--sukla-muted-border)] overflow-hidden shadow-subtle`}>
+                  <div className={`relative ${stage.aspect ?? 'aspect-[4/3]'} ${stage.frameWidth ?? 'w-full'} bg-[var(--sukla-sand)] border border-[var(--sukla-muted-border)] overflow-hidden shadow-subtle`}>
                     {stage.video ? (
                       <video
                         src={stage.video}
