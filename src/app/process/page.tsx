@@ -77,7 +77,8 @@ const STAGES: Stage[] = [
     title: 'Hand Shearing & Final Quality Check',
     subtitle: 'Precision Sculpting & Edge Binding',
     description: 'Master shears sculpt the pile height to exact millimeter tolerances, carving design outlines for tactile definition. Every selvage edge is hand-bound before receiving the SUKLA RUGS stamp of authenticity.',
-    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85'
+    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85',
+    video: '/videos/shearing-sukla.mp4'
   }
 ];
 
