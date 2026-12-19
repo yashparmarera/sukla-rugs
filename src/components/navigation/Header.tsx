@@ -88,27 +88,14 @@ export const Header: React.FC<HeaderProps> = ({ transparent = false }) => {
 
   return (
     <>
-      {/* Top Announcement Bar — fixed above the navbar; hidden in overlay/hero mode */}
-      <div
-        className={`hidden md:flex fixed top-0 left-0 right-0 z-50 bg-[var(--sukla-charcoal)] text-[var(--sukla-ivory)] py-2 px-4 text-center text-[11px] font-sans uppercase tracking-[0.1em] border-b border-white/10 transition-all duration-300 ${
-          isOverlay ? 'opacity-0 pointer-events-none -translate-y-full' : 'opacity-100 translate-y-0'
-        }`}
-      >
-        <div className="editorial-container flex justify-between items-center w-full">
-          <span className="hidden md:inline text-[var(--sukla-taupe-text)]"><span className="nums">10%</span> cashback on first purchase</span>
-          <span>Complimentary Global White-Glove Delivery on orders over <span className="nums">$2,500</span></span>
-          <span className="hidden md:inline text-[var(--sukla-taupe-text)]">AUTHENTIC HANDCRAFTED LUXURY</span>
-        </div>
-      </div>
-
-      {/* Main Navbar — sits below the announcement bar on desktop once scrolled */}
+      {/* Main Navbar */}
       <header
         className={`fixed left-0 right-0 z-50 w-full transition-all duration-500 ${
           isOverlay
             ? 'top-0 bg-transparent border-b border-transparent py-4 shadow-none'
             : isScrolled
             ? 'top-0 bg-[var(--sukla-ivory)]/95 backdrop-blur-md border-b border-[var(--sukla-muted-border)] py-2 shadow-subtle'
-            : 'top-8 bg-[var(--sukla-ivory)] border-b border-[var(--sukla-muted-border)]/60 py-2'
+            : 'top-0 bg-[var(--sukla-ivory)] border-b border-[var(--sukla-muted-border)]/60 py-2'
         }`}
       >
         <div className="w-full px-4 md:px-5 flex items-center justify-between gap-4">
