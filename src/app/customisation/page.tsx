@@ -46,13 +46,13 @@ const PROCESS_STAGES = [
 
 export default function CustomisationPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-[var(--sukla-cream)]">
+    <div className="flex flex-col min-h-screen bg-white">
       <Header />
 
-      <main className="flex-1">
-        {/* Owner-supplied craft video above the intro section, looping with its
-            audio audible. Hero-style overlay text sits at the bottom of the
-            video band, matching the home hero design language. */}
+      <main className="flex-1 -mt-[55px]">
+        {/* Owner-supplied craft video above the intro section. The negative
+            margin pulls the video flush under the fixed header; pt-[55px] on
+            the section below restores the layout for the rest of the page. */}
         <section aria-labelledby="customisation-hero-heading" className="relative bg-[var(--sukla-charcoal)]">
           <video
             src="/images/custom-page/customrug7-fast.mp4"
@@ -91,7 +91,7 @@ export default function CustomisationPage() {
         </section>
 
         {/* Intro: editorial centred break matching the brand storytelling style. */}
-        <section className="bg-[var(--sukla-ivory)] border-b border-[var(--sukla-muted-border)] py-10 md:py-16">
+        <section className="bg-white border-b border-[var(--sukla-muted-border)] py-10 md:py-16">
           <div className="editorial-container max-w-3xl mx-auto text-center space-y-5">
             <span className="block text-xs uppercase tracking-[0.3em] text-[var(--sukla-terracotta)] font-sans">
               Made to Your Measure
@@ -126,7 +126,7 @@ export default function CustomisationPage() {
             <ol className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4 lg:gap-x-8">
               {PROCESS_STAGES.map((stage, index) => (
                 <li key={stage.title} className="mx-auto flex w-full max-w-sm flex-col gap-4 sm:max-w-none">
-                  <figure className="overflow-hidden border border-[var(--sukla-muted-border)] bg-[var(--sukla-ivory)]">
+                  <figure className="overflow-hidden border border-[var(--sukla-muted-border)] bg-white">
                     <Image
                       src={stage.image}
                       alt={stage.alt}
