@@ -30,10 +30,10 @@ export default function ArtisansPage() {
           matches the customisation hero treatment. */}
       <section aria-labelledby="artisans-hero-heading" className="relative bg-[var(--sukla-charcoal)]">
         <Image
-          src="/images/artisans-of-bhadohi-hero.webp"
+          src="/images/artisans-of-bhadohi-new-hero.webp"
           alt="Sukla Rugs master weavers at work in Bhadohi"
           width={1920}
-          height={1278}
+          height={1472}
           priority
           sizes="100vw"
           className="block h-[52svh] w-full object-cover md:h-[62svh]"

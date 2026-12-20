@@ -137,6 +137,14 @@ export const Header: React.FC<HeaderProps> = ({ transparent = false }) => {
             className={`hidden lg:flex items-center whitespace-nowrap space-x-4 xl:space-x-8 text-[13px] xl:text-sm font-sans tracking-[0.01em] transition-colors duration-300 ${isOverlay ? 'text-white' : 'text-[var(--sukla-charcoal)]'}`}
           >
             
+            {/* HOME */}
+            <Link
+              href="/"
+              className={`hover-underline-animation font-medium transition-colors duration-300 ${isOverlay ? 'text-white/90 hover:text-white' : 'text-[var(--sukla-charcoal)] hover:text-[var(--sukla-terracotta)]'}`}
+            >
+              Home
+            </Link>
+
             {/* SHOP mega menu */}
             <ShopMegaMenu />
 

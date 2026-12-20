@@ -12,7 +12,6 @@ import { CustomiseRugSection } from '@/components/editorial/CustomiseRugSection'
 import { ProductCarousel } from '@/components/product/ProductCarousel';
 import { BhadohiStorySection } from '@/components/craft/BhadohiStorySection';
 import { DesignConsultationBanner } from '@/components/services/DesignConsultationBanner';
-import { ReviewsSection } from '@/components/editorial/ReviewsSection';
 import { JournalPreview } from '@/components/journal/JournalPreview';
 import { getProducts, getRoutedCollectionProducts } from '@/lib/shopify/client';
 import { SHOP_ALL_COLLECTION } from '@/lib/collection-routing';
@@ -94,9 +93,6 @@ export default async function HomePage() {
 
         {/* Design Consultation & Concierge Banner */}
         <DesignConsultationBanner />
-
-        {/* Client Reviews */}
-        <ReviewsSection />
 
         {/* Journal Preview */}
         <JournalPreview />
