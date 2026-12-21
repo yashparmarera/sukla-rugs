@@ -79,7 +79,7 @@ export default function OurImpactPage() {
                 Our Impact
               </h1>
               <p className="font-sans text-sm md:text-base text-white/80 leading-relaxed">
-                Behind every rug is a family in Bhadohi. We build our business so that family earns well, works safely, and passes the craft to their children.
+                Behind every rug is a family in Bhadohi. We build our business so that Village family earns well raise their children happily, works safely, and passes the craft to creation of every rug.
               </p>
             </div>
           </div>
