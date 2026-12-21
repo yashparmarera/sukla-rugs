@@ -55,8 +55,7 @@ export default function CustomisationPage() {
             the section below restores the layout for the rest of the page. */}
         <section aria-labelledby="customisation-hero-heading" className="relative bg-[var(--sukla-charcoal)]">
           <video
-            src="/images/custom-page/customrug7-fast.mp4"
-            poster="/images/custom-page/grid1.jpg"
+            src="/images/custom-page/customrug7-720.mp4"
             loop
             playsInline
             autoPlay
