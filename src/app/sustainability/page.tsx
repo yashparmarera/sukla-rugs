@@ -70,7 +70,7 @@ export default function OurImpactPage() {
           <div className="editorial-container w-full">
             <div className="max-w-2xl space-y-4 text-center md:text-left">
               <span className="block text-[11px] uppercase tracking-[0.3em] text-white/80 font-sans">
-                Earth &amp; People
+                People &amp; Planet
               </span>
               <h1
                 id="impact-hero-heading"
@@ -79,7 +79,7 @@ export default function OurImpactPage() {
                 Our Impact
               </h1>
               <p className="font-sans text-sm md:text-base text-white/80 leading-relaxed">
-                Every choice we make in Bhadohi — the fibre, the dye, the wage — either honours the earth and its people or it does not. We choose to honour both.
+                Behind every rug is a family in Bhadohi. We build our business so that family earns well, works safely, and passes the craft to their children.
               </p>
             </div>
           </div>
