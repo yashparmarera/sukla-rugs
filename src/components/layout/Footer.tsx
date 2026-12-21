@@ -23,7 +23,7 @@ const SUPPORT_LINKS: FooterLink[] = [
   { label: 'Our Story', href: '/story' },
   { label: 'Our Process', href: '/process' },
   { label: 'Artisans', href: '/artisans' },
-  { label: 'Sustainability', href: '/sustainability' },
+  { label: 'Our Impact', href: '/sustainability' },
   { label: 'Rug Size Guide', href: '/guides/rug-size' },
   { label: 'Rug Care Guide', href: '/guides/rug-care' },
   { label: 'Contact', href: '/contact' }
