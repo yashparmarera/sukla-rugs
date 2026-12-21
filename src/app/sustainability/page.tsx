@@ -149,7 +149,7 @@ export default function OurImpactPage() {
           <section aria-labelledby="impact-earth-heading" className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             <div className="relative aspect-[4/3] w-full overflow-hidden border border-[var(--sukla-muted-border)] bg-[var(--sukla-sand)] lg:col-span-6">
               <Image
-                src="/images/BTS/bts-2.jpg"
+                src="/images/wages-impact%20(1).jpg"
                 alt="Natural wool yarn hanks drying in sunlight at the Bhadohi workshop"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
