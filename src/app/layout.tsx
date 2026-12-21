@@ -7,6 +7,7 @@ import { getSelectedCountry } from "@/lib/localization.server";
 import { getCurrencyForCountry } from "@/lib/currency";
 import { getStoreCurrencyRate } from "@/lib/exchange-rates.server";
 import { WhatsAppFloat } from "@/components/common/WhatsAppFloat";
+import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { CookieConsent } from "@/components/consent/CookieConsent";
 
 // UI + numbers
@@ -69,6 +70,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col pt-[56px] md:pt-[92px]" suppressHydrationWarning>
         <CookieConsent />
+        <MetaPixel />
         <CurrencyProvider displayCurrency={displayCurrency} rate={rate}>
           <WishlistProvider>{children}</WishlistProvider>
         </CurrencyProvider>
