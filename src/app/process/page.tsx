@@ -17,6 +17,8 @@ interface Stage {
   title: string;
   subtitle: string;
   description: string;
+  /** Optional second paragraph for stages with longer descriptions. */
+  descriptionExtra?: string;
   image: string;
   /** Optional: when set, renders a looping muted video instead of the image. */
   video?: string;
@@ -39,7 +41,8 @@ const STAGES: Stage[] = [
     num: '02',
     title: 'Design & CAD Development',
     subtitle: 'From Creative Brief to Production-Ready CAD',
-    description: 'Every exceptional rug begins with a thoughtful design. At Sukla Rugs, we bring creative ideas to life through detailed design development and precise CAD drawings. From selecting patterns, colors, textures, and dimensions to refining every detail, we work closely with our clients to ensure each design reflects their vision. Our team combines traditional craftsmanship with modern design technology to create customized rug designs that are ready for production. Every detail is carefully considered to achieve the perfect balance of creativity, quality, and craftsmanship.',
+    description: 'Every exceptional rug begins with a thoughtful design. At Sukla Rugs, we bring creative ideas to life through detailed design development and precise CAD drawings. From selecting patterns, colors, textures, and dimensions to refining every detail, we work closely with our clients to ensure each design reflects their vision.',
+    descriptionExtra: 'Our team combines traditional craftsmanship with modern design technology to create customized rug designs that are ready for production. Every detail is carefully considered to achieve the perfect balance of creativity, quality, and craftsmanship.',
     image: '/videos/posters/design-cad.jpg',
     video: '/videos/cad-720.mp4'
   },
@@ -170,7 +173,7 @@ export default function ProcessPage() {
 
                   {/* Content */}
                   <div
-                    className={`space-y-4 ${idx % 2 === 1 ? 'lg:order-1 lg:text-right' : 'lg:order-2'}`}
+                    className={`space-y-4 ${idx % 2 === 1 ? 'lg:order-1' : 'lg:order-2'}`}
                   >
                     <span className="eyebrow block text-xs text-[var(--sukla-terracotta)]">
                       Stage <span className="nums">{stage.num}</span>
@@ -181,9 +184,14 @@ export default function ProcessPage() {
                     <h3 className="font-sans text-base text-[var(--sukla-taupe-text)]">
                       {stage.subtitle}
                     </h3>
-                    <p className="text-xs font-sans text-[var(--sukla-charcoal)]/85 leading-relaxed">
+                    <p className="text-sm font-sans text-[var(--sukla-charcoal)]/80 leading-relaxed max-w-prose">
                       {stage.description}
                     </p>
+                    {stage.descriptionExtra && (
+                      <p className="text-sm font-sans text-[var(--sukla-charcoal)]/80 leading-relaxed max-w-prose">
+                        {stage.descriptionExtra}
+                      </p>
+                    )}
                   </div>
                 </li>
               ))}
