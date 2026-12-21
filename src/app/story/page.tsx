@@ -121,7 +121,7 @@ export default function StoryPage() {
 
             <div className="relative aspect-[4/5] bg-[var(--sukla-sand)] border border-[var(--sukla-muted-border)] overflow-hidden shadow-subtle">
               <Image
-                src="/images/customisation-2.webp"
+                src="/images/ourstory-heritage.jpg"
                 alt="Bhadohi master weaver on a wooden loom"
                 fill
                 className="object-cover"
