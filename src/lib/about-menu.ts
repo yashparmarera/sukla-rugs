@@ -38,7 +38,7 @@ export const ABOUT_MENU: readonly AboutMenuItem[] = [
     height: 2000
   },
   {
-    label: 'Our Craft (8 Stages)',
+    label: 'Our Craft (9 Stages)',
     href: '/process',
     imageSrc: aboutImage('Our Craft (7 Stages).webp'),
     width: 3648,

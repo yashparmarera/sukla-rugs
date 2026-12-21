@@ -88,7 +88,7 @@ export default async function HomePage() {
         {/* Customise your rug: custom-size estimate */}
         <CustomiseRugSection />
 
-        {/* Bhadohi Story & 8 Craft Stages */}
+        {/* Bhadohi Story & 9 Craft Stages */}
         <BhadohiStorySection />
 
         {/* Design Consultation & Concierge Banner */}

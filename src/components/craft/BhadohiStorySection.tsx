@@ -4,15 +4,16 @@ import Link from 'next/link';
 import { KnotGlyph } from '@/components/ui/KnotGlyph';
 import { Button } from '@/components/ui/Button';
 
-/** Copy: /story (1977, Carpet City, second-generation) and /process (8 stage names, 12 to 16 weeks of hand-knotting in stage 05). */
+/** Copy: /story (1977, Carpet City, second-generation) and /process (9 stage names, 12 to 16 weeks of hand-knotting in stage 06). */
 const STATS = [
   { value: '1977', label: 'Family foundation laid in Bhadohi' },
-  { value: '8', label: 'Craft stages, from fibre sourcing to secure worldwide delivery' },
+  { value: '9', label: 'Craft stages, from design and CAD drafting to secure worldwide delivery' },
   { value: '12–16', label: 'Weeks of hand-knotting and weaving per rug' }
 ] as const;
 
 const PROCESS_STEPS = [
   'Fiber Sourcing & Hand-Carding',
+  'Design & CAD Development',
   'Hand-Spinning Raw Yarn',
   'Eco-Friendly Vat Dyeing',
   'Loom Warping & Pattern Drafting',
@@ -106,7 +107,7 @@ export const BhadohiStorySection: React.FC = () => {
 
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-1">
               <Button href="/process" variant="terracotta" size="md">
-                Explore The 8 Craft Stages
+                Explore The 9 Craft Stages
               </Button>
               <Link
                 href="/story"

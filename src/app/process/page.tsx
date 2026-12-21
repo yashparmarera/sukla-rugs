@@ -8,8 +8,8 @@ import { Button } from '@/components/ui/Button';
 import { StageMediaTile } from '@/components/craft/StageMediaTile';
 
 export const metadata = {
-  title: 'The 8 Craft Stages of Master Knotting | SUKLA RUGS',
-  description: 'Trace the 14-week journey of a Sukla rug from raw fiber sourcing and vat dyeing to master hand knotting, shearing, sun washing, and secure worldwide packing and delivery from Bhadohi, UP.'
+  title: 'The 9 Craft Stages of Master Knotting | SUKLA RUGS',
+  description: 'Trace the journey of a Sukla rug from design development and CAD drafting through raw fiber sourcing, vat dyeing, master hand knotting, shearing, sun washing, and secure worldwide packing and delivery from Bhadohi, UP.'
 };
 
 interface Stage {
@@ -37,60 +37,68 @@ const STAGES: Stage[] = [
   },
   {
     num: '02',
-    title: 'Hand-Spinning Raw Yarn',
-    subtitle: 'Preserving Organic Texture & Irregular Abrash',
-    description: 'Using traditional wooden spinning wheels (charkhas), master spinners convert carded wool into yarn. The subtle variations in twist density are intentional—this organic irregularity creates the prized abrash color tone depth in finished rugs.',
-    image: '/videos/posters/stage-02.jpg',
-    video: '/videos/handspinning-raw-yarn-720.mp4'
+    title: 'Design & CAD Development',
+    subtitle: 'From Creative Brief to Production-Ready CAD',
+    description: 'Every exceptional rug begins with a thoughtful design. At Sukla Rugs, we bring creative ideas to life through detailed design development and precise CAD drawings. From selecting patterns, colors, textures, and dimensions to refining every detail, we work closely with our clients to ensure each design reflects their vision. Our team combines traditional craftsmanship with modern design technology to create customized rug designs that are ready for production. Every detail is carefully considered to achieve the perfect balance of creativity, quality, and craftsmanship.',
+    image: '/videos/posters/design-cad.jpg',
+    video: '/videos/cad-720.mp4'
   },
   {
     num: '03',
-    title: 'Eco-Friendly Vat Dyeing',
-    subtitle: 'Non-Toxic AZO-Free Pigment Ingestion',
-    description: 'Yarns are submerged in open copper vats heated over controlled flame. We use non-toxic, eco-certified dyes to achieve rich terracotta, indigo, and olive hues that resist fading across decades of light exposure.',
-    image: '/videos/posters/stage-03.jpg',
-    video: '/videos/dyeing-sukla-720.mp4'
+    title: 'Hand-Spinning Raw Yarn',
+    subtitle: 'Preserving Organic Texture & Irregular Abrash',
+    description: 'Using traditional wooden spinning wheels (charkhas), master spinners convert carded wool into yarn. The subtle variations in twist density are intentional—this organic irregularity creates the prized abrash color tone depth in finished rugs.',
+    image: '/videos/posters/handspinning.jpg',
+    video: '/videos/handspinning-raw-yarn-720.mp4'
   },
   {
     num: '04',
-    title: 'Loom Warping & Pattern Drafting',
-    subtitle: 'Setting the Foundation on Vertical Wooden Looms',
-    description: 'Cotton or silk warp threads are stretched under precise tension onto heavy vertical loom frames. Master weavers refer to detailed hand-painted graph maps (Naksha) that dictate knot placement down to individual pixels.',
-    image: '/videos/posters/stage-04.jpg',
-    video: '/videos/loomwarping-sukla-720.mp4'
+    title: 'Eco-Friendly Vat Dyeing',
+    subtitle: 'Non-Toxic AZO-Free Pigment Ingestion',
+    description: 'Yarns are submerged in open copper vats heated over controlled flame. We use non-toxic, eco-certified dyes to achieve rich terracotta, indigo, and olive hues that resist fading across decades of light exposure.',
+    image: '/videos/posters/dyeing.jpg',
+    video: '/videos/dyeing-sukla-720.mp4'
   },
   {
     num: '05',
-    title: 'Hand-Knotting & Weaving',
-    subtitle: 'Up to 1,200,000 Individually Tied Knots',
-    description: 'Sustained over 12 to 16 weeks, master artisans tie each knot by hand, slicing the yarn with a curved weaver’s knife (Chhuri) before packing the row down with a heavy iron comb (Panja).',
-    image: '/videos/posters/stage-05.jpg',
-    video: '/videos/weaving-sukla-720.mp4'
+    title: 'Loom Warping & Pattern Drafting',
+    subtitle: 'Setting the Foundation on Vertical Wooden Looms',
+    description: 'Cotton or silk warp threads are stretched under precise tension onto heavy vertical loom frames. Master weavers refer to detailed hand-painted graph maps (Naksha) that dictate knot placement down to individual pixels.',
+    image: '/videos/posters/loomwarping.jpg',
+    video: '/videos/loomwarping-sukla-720.mp4'
   },
   {
     num: '06',
+    title: 'Hand-Knotting & Weaving',
+    subtitle: 'Up to 1,200,000 Individually Tied Knots',
+    description: 'Sustained over 12 to 16 weeks, master artisans tie each knot by hand, slicing the yarn with a curved weaver’s knife (Chhuri) before packing the row down with a heavy iron comb (Panja).',
+    image: '/videos/posters/weaving.jpg',
+    video: '/videos/weaving-sukla-720.mp4'
+  },
+  {
+    num: '07',
     title: 'Washing & Natural Sun Drying',
     subtitle: 'Herbal Washing & Sun Bleaching',
     description: 'Freshly cut rugs undergo multiple wash cycles with natural eco-soaps and pure water to release loose fibers and enhance luster. Rugs are then dried flat under the sun on Bhadohi open drying lawns.',
-    image: '/videos/posters/stage-06.jpg',
+    image: '/videos/posters/washing.jpg',
     video: '/videos/washing-sukla-720.mp4',
     aspect: 'aspect-[9/16]',
     frameWidth: 'w-1/2 mx-auto'
   },
   {
-    num: '07',
+    num: '08',
     title: 'Hand Shearing & Final Quality Check',
     subtitle: 'Precision Sculpting & Edge Binding',
     description: 'Master shears sculpt the pile height to exact millimeter tolerances, carving design outlines for tactile definition. Every selvage edge is hand-bound before receiving the SUKLA RUGS stamp of authenticity.',
-    image: '/videos/posters/stage-07.jpg',
+    image: '/videos/posters/edgebinding.jpg',
     video: '/videos/craft-7-edgebinding-720.mp4'
   },
   {
-    num: '08',
+    num: '09',
     title: 'Packing & Delivery',
     subtitle: 'Careful Inspection & Worldwide Shipping',
     description: 'Every rug is carefully inspected, securely packed, and prepared with attention to detail to ensure it reaches you in perfect condition. We arrange reliable worldwide shipping, bringing the craftsmanship of Sukla Rugs safely from our weaving floors to your doorstep.',
-    image: '/videos/posters/stage-08.jpg',
+    image: '/videos/posters/packaging.jpg',
     video: '/videos/packaging-720.mp4'
   }
 ];
@@ -120,7 +128,7 @@ export default function ProcessPage() {
               <span>Artisanal Alchemy</span>
             </div>
             <h1 className="display-lg text-3xl sm:text-4xl md:text-5xl text-[var(--sukla-charcoal)]">
-              The 8 Stages of Master Knotting
+              The 9 Stages of Master Knotting
             </h1>
             <p className="font-sans text-base md:text-lg text-[var(--sukla-charcoal)]/75 leading-relaxed">
               A <span className="nums">14</span>-week journey of patience, discipline, and human touch in Bhadohi, Uttar Pradesh.
@@ -188,7 +196,7 @@ export default function ProcessPage() {
           <div className="text-center max-w-xl mx-auto space-y-6">
             <h3 className="display-lg text-2xl">Experience the Finished Masterpieces</h3>
             <p className="font-sans text-sm text-[var(--sukla-charcoal)]/75 leading-relaxed">
-              Browse our collections to see how these <span className="nums">8</span> craft stages coalesce into enduring floor textiles.
+              Browse our collections to see how these <span className="nums">9</span> craft stages coalesce into enduring floor textiles.
             </p>
             <Button href="/shop" variant="primary" size="lg">
               Explore Rug Catalogue
