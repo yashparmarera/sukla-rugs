@@ -7,16 +7,16 @@
  */
 
 /** E.164 formatted phone number. */
-export const PHONE_E164 = '+917533031703';
+export const PHONE_E164 = '+918368061063';
 
 /** Human-readable display form of the business phone number. */
-export const PHONE_DISPLAY = '+91 75330 31703';
+export const PHONE_DISPLAY = '+91 836 806 1063';
 
 /** `tel:` link target for the business phone number. */
-export const PHONE_TEL = 'tel:+917533031703';
+export const PHONE_TEL = 'tel:+918368061063';
 
 /** Phone number in the digits-only form expected by wa.me links. */
-export const WHATSAPP_NUMBER = '917533031703';
+export const WHATSAPP_NUMBER = '918368061063';
 
 /** Default prewritten message used for WhatsApp deep links. */
 export const WHATSAPP_MESSAGE = "Hi Sukla Rugs, I'd like to know more about your rugs.";
