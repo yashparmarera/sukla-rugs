@@ -9,6 +9,7 @@ import { Cart } from '@/types';
 import { getLocalCart, updateLocalCartLine, removeFromLocalCartLine } from '@/lib/shopify/local-cart';
 import { Button } from '@/components/ui/Button';
 import { trackEvent } from '@/lib/analytics';
+import { fbqEvent } from '@/lib/meta-pixel';
 import { formatMoney } from '@/lib/format-money';
 import { getDisplayTitle, isPlaceholderVariantTitle } from '@/lib/product-display';
 import { useCurrency } from '@/components/providers/CurrencyProvider';
@@ -78,6 +79,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ isOpen, onClose }) => {
     if (!cart?.lines.length || isCheckingOut) return;
 
     trackEvent('begin_checkout', { subtotal, quantity: cart?.totalQuantity });
+    fbqEvent('track', 'InitiateCheckout', {
+      currency: cart?.cost?.subtotalAmount?.currencyCode ?? 'INR',
+      value: subtotal,
+      num_items: cart?.totalQuantity
+    });
 
     setIsCheckingOut(true);
     try {

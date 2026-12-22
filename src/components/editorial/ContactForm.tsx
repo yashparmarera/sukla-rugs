@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { trackEvent } from '@/lib/analytics';
+import { fbqEvent } from '@/lib/meta-pixel';
 import { EMAIL, EMAIL_HREF, PHONE_DISPLAY, PHONE_TEL, whatsappUrl } from '@/lib/contact';
 
 type Fields = { name: string; email: string; phone: string; message: string };
@@ -74,6 +75,7 @@ export function ContactForm({ children }: { children?: React.ReactNode }) {
       const res = await fetch(FORMSPREE_URL, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
       if (res.ok) {
         trackEvent('contact_handoff', {});
+        fbqEvent('track', 'Contact');
         setSent(true);
         setFields({ name: '', email: '', phone: '', message: '' });
         setEnquiryType(ENQUIRY_TYPES[0]);

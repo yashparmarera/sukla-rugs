@@ -12,6 +12,7 @@ import { SHOP_MENU, SHOP_COLLECTION_LINKS } from '@/lib/shop-menu';
 import { addRecentSearchTerm, readRecentSearches } from '@/lib/recent-searches';
 import type { SearchSuggestionProduct, StorefrontSearchResults } from '@/lib/search-suggestions';
 import { trackEvent } from '@/lib/analytics';
+import { fbqEvent } from '@/lib/meta-pixel';
 import { useCurrency } from '@/components/providers/CurrencyProvider';
 
 interface SearchModalProps {
@@ -138,6 +139,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
         setStatus('done');
         setRecentSearches(addRecentSearchTerm(term));
         trackEvent('search', { query: term, resultCount: data.products.length + data.collections.length + data.articles.length });
+        fbqEvent('track', 'Search', { search_string: term });
       } catch {
         if (controller.signal.aborted) return;
         setStatus('error');

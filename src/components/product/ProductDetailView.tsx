@@ -46,6 +46,7 @@ import { ProductAtAGlance } from '@/components/product/infographics/ProductAtAGl
 import { CareGuide } from '@/components/product/infographics/CareGuide';
 import { parseCareInstructions } from '@/lib/product-infographics';
 import { trackEvent } from '@/lib/analytics';
+import { fbqEvent } from '@/lib/meta-pixel';
 import { SHIPPING_RETURNS_HIGHLIGHTS } from '@/lib/legal/policy-highlights';
 
 /**
@@ -293,6 +294,12 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       productTitle: product.title,
       collection: product.collection.title
     });
+    fbqEvent('track', 'ViewContent', {
+      content_name: product.title,
+      content_ids: [product.id],
+      content_type: 'product',
+      currency: 'INR'
+    });
   }, [product]);
 
   // Show the mobile sticky bar only once the main purchase row has scrolled
@@ -344,6 +351,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       variantId: selectedVariant.id,
       price: selectedVariant.price.amount,
       quantity
+    });
+    fbqEvent('track', 'AddToCart', {
+      content_name: product.title,
+      content_ids: [selectedVariant.id],
+      content_type: 'product',
+      currency: selectedVariant.price.currencyCode,
+      value: parseFloat(selectedVariant.price.amount) * quantity
     });
   };
 
