@@ -33,8 +33,22 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, priority = fa
   };
 
   const { format } = useCurrency();
+  // Pick a variant price deterministically using the product ID as a seed so
+  // the same product always shows the same price (no hydration mismatch, no
+  // flicker on re-render). Falls back to minVariantPrice if no variants exist.
   const { minVariantPrice } = product.priceRange;
-  const formattedPrice = format(minVariantPrice.amount, minVariantPrice.currencyCode).text;
+  const displayPrice = (() => {
+    const v = product.variants;
+    if (!v || v.length === 0) return minVariantPrice;
+    // Simple djb2-style hash on the product id string → stable index
+    let hash = 5381;
+    for (let i = 0; i < product.id.length; i++) {
+      hash = (hash * 33) ^ product.id.charCodeAt(i);
+    }
+    const idx = Math.abs(hash) % v.length;
+    return v[idx].price;
+  })();
+  const formattedPrice = format(displayPrice.amount, displayPrice.currencyCode).text;
   const { display: displayTitle } = getDisplayTitle(product.title);
   // Only real data: construction and material when set, otherwise the product type.
   const attributeLine =
