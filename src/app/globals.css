@@ -577,3 +577,22 @@ nav[data-inverted="true"] button:hover {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* ── Infinite product carousel (desktop only) ── */
+@keyframes carousel-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Pause on hover or when any child is focused */
+.group:hover  > [style*="carousel-scroll"],
+.group:focus-within > [style*="carousel-scroll"] {
+  animation-play-state: paused;
+}
+
+/* Reduced-motion: disable entirely */
+@media (prefers-reduced-motion: reduce) {
+  [style*="carousel-scroll"] {
+    animation: none !important;
+  }
+}
