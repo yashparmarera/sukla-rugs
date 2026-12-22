@@ -569,7 +569,7 @@ They balance their homes, their children, and their community with their craft. 
     readTime: '2 min read',
     image: {
       id: 'j-img-5',
-      url: '/images/blog/blog2-w1200.webp',
+      url: '/images/wages-impact (1).jpg',
       altText: 'A woman artisan in a colorful sari spinning yarn outdoors in front of a brick wall in Bhadohi',
       width: 1200,
       height: 512
