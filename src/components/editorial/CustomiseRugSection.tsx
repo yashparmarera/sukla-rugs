@@ -25,7 +25,7 @@ export const CustomiseRugSection: React.FC = () => {
         <div className="order-2 md:order-1 md:sticky md:top-24">
           <div className="relative w-full aspect-video md:aspect-auto md:h-[calc(100vh-8rem)] md:min-h-[28rem] md:max-h-[680px] overflow-hidden bg-[var(--sukla-sand)]">
             <Image
-              src="/images/customise.webp"
+              src="/images/home-custom.jpg"
               alt="Artisans hand-knotting, tufting and weaving a rug, with trays of coloured wool yarn samples"
               fill
               sizes="(max-width: 768px) 100vw, 50vw"
