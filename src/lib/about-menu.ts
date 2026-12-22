@@ -54,9 +54,8 @@ export const ABOUT_MENU: readonly AboutMenuItem[] = [
   {
     label: 'Our Impact',
     href: '/sustainability',
-    imageSrc: aboutImage('our impact.webp'),
+    imageSrc: '/images/our-impact-hero.webp',
     width: 2000,
     height: 2000,
-    grayscale: true
   }
 ];
