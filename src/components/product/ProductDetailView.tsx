@@ -379,7 +379,11 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
     !hasMultipleVariants && !isPlaceholderVariantTitle(product.variants[0]?.title)
       ? product.variants[0].title
       : null;
-  const optionLabel = product.options.find((o) => o.name.toLowerCase() !== 'title')?.name ?? 'Size';
+  const rawOptionLabel = product.options.find((o) => o.name.toLowerCase() !== 'title')?.name ?? 'Size';
+  // If the option name looks like a size value (e.g. "4 X6 FT:") rather than a
+  // proper label, fall back to "Size". This happens when Shopify products are
+  // created with a size as the option name instead of a generic label.
+  const optionLabel = /\d|ft|cm|x/i.test(rawOptionLabel) ? 'Size' : rawOptionLabel;
 
   // Only real store values are shown. Missing rows are omitted.
   const m = product.metafields;
