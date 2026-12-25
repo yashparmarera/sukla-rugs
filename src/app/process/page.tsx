@@ -51,16 +51,16 @@ const STAGES: Stage[] = [
     title: 'Hand-Spinning Raw Yarn',
     subtitle: 'Preserving Organic Texture & Irregular Abrash',
     description: 'Using traditional wooden spinning wheels (charkhas), master spinners convert carded wool into yarn. The subtle variations in twist density are intentional—this organic irregularity creates the prized abrash color tone depth in finished rugs.',
-    image: '/videos/posters/handspinning.jpg',
-    video: '/videos/handspinning-raw-yarn-720.mp4'
+    image: '/videos/posters/dyeing.jpg',
+    video: '/videos/dyeing-sukla-720.mp4'
   },
   {
     num: '04',
     title: 'Eco-Friendly Vat Dyeing',
     subtitle: 'Non-Toxic AZO-Free Pigment Ingestion',
     description: 'Yarns are submerged in open copper vats heated over controlled flame. We use non-toxic, eco-certified dyes to achieve rich terracotta, indigo, and olive hues that resist fading across decades of light exposure.',
-    image: '/videos/posters/dyeing.jpg',
-    video: '/videos/dyeing-sukla-720.mp4'
+    image: '/videos/posters/handspinning.jpg',
+    video: '/videos/handspinning-raw-yarn-720.mp4'
   },
   {
     num: '05',
